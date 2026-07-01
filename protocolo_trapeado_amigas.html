@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Trapeado · Amigas Cleaning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #F0EDE8;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+.card {
+  width: 100%;
+  max-width: 1080px;
+  min-height: 1350px;
+  background: #FDF8F2;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 12px 60px rgba(18,18,111,.15);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #12126F 0%, #1a1a8a 60%, #260098 100%);
+  padding: 44px 56px 38px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';position: absolute;width: 320px;height: 320px;
+  border-radius: 50%;background: rgba(182,49,133,.12);top: -80px;right: -60px;
+}
+.header-inner { position: relative; z-index: 1; display: flex; align-items: center; gap: 28px; }
+.header-text { flex: 1; }
+.header-eyebrow { font-size: 11px;font-weight: 700;letter-spacing: 3px;text-transform: uppercase;color: rgba(182,49,133,.9);margin-bottom: 6px; }
+.header-title { font-size: 34px;font-weight: 800;color: #fff;line-height: 1.15;margin-bottom: 6px; }
+.header-title span { color: #B63185; }
+.header-sub { font-size: 14px;color: rgba(255,255,255,.65);font-weight: 400; }
+.header-badge {
+  display: inline-flex;align-items: center;gap: 8px;
+  background: rgba(255,255,255,.1);border: 1px solid rgba(255,255,255,.2);
+  padding: 8px 18px;border-radius: 30px;margin-top: 14px;
+  font-size: 12px;font-weight: 600;color: rgba(255,255,255,.85);
+}
+.badge-dot { width: 8px;height: 8px;border-radius: 50%;background: #5DCAA5; }
+
+/* ── INTRO ── */
+.intro-strip {
+  background: #fff;border-bottom: 1px solid rgba(18,18,111,.07);
+  padding: 20px 56px;display: flex;align-items: center;gap: 14px;
+}
+.intro-strip .ico { font-size: 1.5rem;flex-shrink: 0; }
+.intro-strip p { font-size: 13.5px;color: #555;line-height: 1.65; }
+.intro-strip p strong { color: #12126F;font-weight: 700; }
+
+/* ── BODY ── */
+.body { padding: 40px 56px 48px;flex: 1;display: flex;flex-direction: column;gap: 28px; }
+.sec-label { font-size: 10.5px;font-weight: 700;letter-spacing: 2.5px;text-transform: uppercase;color: #B63185;margin-bottom: 14px; }
+
+/* ── PREP ── */
+.prep-box {
+  background: linear-gradient(135deg,rgba(18,18,111,.05),rgba(38,0,152,.03));
+  border: 1.5px solid rgba(18,18,111,.1);border-radius: 16px;padding: 22px 26px;
+}
+.prep-box .prep-title { font-size: 15px;font-weight: 700;color: #12126F;margin-bottom: 14px;display: flex;align-items: center;gap: 10px; }
+.prep-grid { display: grid;grid-template-columns: 1fr 1fr;gap: 12px; }
+.prep-item { display: flex;align-items: center;gap: 10px;background: #fff;border-radius: 10px;padding: 12px 14px;border: 1px solid rgba(18,18,111,.08); }
+.prep-item .p-ico { font-size: 1.5rem;flex-shrink: 0; }
+.prep-item .p-text strong { display: block;font-weight: 700;color: #12126F;font-size: 13.5px; }
+.prep-item .p-text span { color: #777;font-size: 12px; }
+
+/* ── STEPS ── */
+.steps { display: flex;flex-direction: column;gap: 14px; }
+.step {
+  display: flex;gap: 18px;align-items: flex-start;
+  background: #fff;border-radius: 14px;padding: 18px 20px;
+  border: 1.5px solid rgba(18,18,111,.07);position: relative;overflow: hidden;
+}
+.step::before { content: '';position: absolute;left: 0;top: 0;bottom: 0;width: 4px; }
+.step.s1::before{background:#12126F}.step.s2::before{background:#260098}
+.step.s3::before{background:#B63185}.step.s4::before{background:#1A7A4A}
+.step.s5::before{background:#D4860A}
+.step-num { width: 38px;height: 38px;border-radius: 50%;display: flex;align-items: center;justify-content: center;font-size: 15px;font-weight: 800;flex-shrink: 0;color: #fff; }
+.s1 .step-num{background:#12126F}.s2 .step-num{background:#260098}
+.s3 .step-num{background:#B63185}.s4 .step-num{background:#1A7A4A}
+.s5 .step-num{background:#D4860A}
+.step-content { flex: 1; }
+.step-title { font-size: 15px;font-weight: 700;color: #1C1830;margin-bottom: 5px; }
+.step-desc { font-size: 13px;color: #666;line-height: 1.7; }
+.step-desc strong { color: #12126F;font-weight: 600; }
+.step-ico { font-size: 1.8rem;flex-shrink: 0;align-self: center; }
+
+/* ── WATER ── */
+.water-title { font-size: 15px;font-weight: 700;color: #12126F;margin-bottom: 14px;display: flex;align-items: center;gap: 9px; }
+.water-grid { display: grid;grid-template-columns: 1fr 1fr 1fr;gap: 10px; }
+.water-card { border-radius: 12px;padding: 16px 14px;text-align: center; }
+.wc1{background:#E8F5E9;border:1.5px solid rgba(26,122,74,.2)}
+.wc2{background:#FFF8E6;border:1.5px solid rgba(212,134,10,.2)}
+.wc3{background:#FDECEA;border:1.5px solid rgba(192,57,43,.2)}
+.water-emoji { font-size: 2rem;display: block;margin-bottom: 6px; }
+.water-label { font-size: 12px;font-weight: 700;text-transform: uppercase;letter-spacing: 1px;margin-bottom: 4px; }
+.wc1 .water-label{color:#1A7A4A}.wc2 .water-label{color:#D4860A}.wc3 .water-label{color:#C0392B}
+.water-action { font-size: 12px;line-height: 1.5; }
+.wc1 .water-action{color:#2E7D32}.wc2 .water-action{color:#8B6914}.wc3 .water-action{color:#922B21}
+.water-action strong { display: block;font-weight: 700;font-size: 13px;margin-bottom: 2px; }
+
+/* ── HONESTY ── */
+.honesty-box {
+  background: linear-gradient(135deg,#12126F,#260098);
+  border-radius: 16px;padding: 22px 26px;display: flex;gap: 18px;align-items: flex-start;
+}
+.honesty-ico { font-size: 2.2rem;flex-shrink: 0; }
+.honesty-label { font-size: 11px;font-weight: 700;letter-spacing: 2px;text-transform: uppercase;color: rgba(182,49,133,.9);margin-bottom: 6px; }
+.honesty-title { font-size: 16px;font-weight: 800;color: #fff;margin-bottom: 6px;line-height: 1.3; }
+.honesty-desc { font-size: 13px;color: rgba(255,255,255,.75);line-height: 1.7; }
+.honesty-desc strong { color: #fff;font-weight: 700; }
+
+/* ── REMEMBER ── */
+.remember-box {
+  background: rgba(26,122,74,.07);border: 1.5px solid rgba(26,122,74,.2);
+  border-radius: 14px;padding: 18px 22px;display: flex;gap: 14px;align-items: flex-start;
+}
+.remember-ico { font-size: 1.6rem;flex-shrink: 0; }
+.remember-text { font-size: 13px;color: #2E5D3A;line-height: 1.7; }
+.remember-text strong { display: block;font-size: 14px;font-weight: 700;margin-bottom: 4px; }
+
+/* ════════════════════
+   FIRMA SECTION
+════════════════════ */
+.firma-section {
+  background: #12126F;
+  padding: 36px 56px 40px;
+}
+.firma-label { font-size: 10.5px;font-weight: 700;letter-spacing: 2.5px;text-transform: uppercase;color: rgba(182,49,133,.9);margin-bottom: 8px; }
+.firma-title { font-size: 20px;font-weight: 800;color: #fff;margin-bottom: 6px; }
+.firma-sub { font-size: 13px;color: rgba(255,255,255,.65);margin-bottom: 24px;line-height: 1.6; }
+
+.firma-fields { display: grid;grid-template-columns: 1fr 1fr;gap: 14px;margin-bottom: 16px; }
+.field-group { display: flex;flex-direction: column;gap: 6px; }
+.field-group label { font-size: 11px;font-weight: 600;color: rgba(255,255,255,.6);text-transform: uppercase;letter-spacing: 1px; }
+.field-group input {
+  background: rgba(255,255,255,.1);border: 1px solid rgba(255,255,255,.2);
+  border-radius: 10px;padding: 12px 14px;color: #fff;
+  font-family: 'Poppins',sans-serif;font-size: 14px;outline: none;
+  transition: border-color .25s;
+}
+.field-group input::placeholder { color: rgba(255,255,255,.35); }
+.field-group input:focus { border-color: #B63185; }
+.field-group input[readonly] { opacity: .6;cursor: default; }
+
+.firma-email-row { margin-bottom: 16px; }
+.firma-email-row label { font-size: 11px;font-weight: 600;color: rgba(255,255,255,.6);text-transform: uppercase;letter-spacing: 1px;display: block;margin-bottom: 6px; }
+.firma-email-row input {
+  width: 100%;background: rgba(255,255,255,.1);border: 1px solid rgba(255,255,255,.2);
+  border-radius: 10px;padding: 12px 14px;color: #fff;
+  font-family: 'Poppins',sans-serif;font-size: 14px;outline: none;transition: border-color .25s;
+}
+.firma-email-row input::placeholder { color: rgba(255,255,255,.35); }
+.firma-email-row input:focus { border-color: #B63185; }
+
+.check-row {
+  display: flex;align-items: flex-start;gap: 12px;
+  background: rgba(255,255,255,.06);border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;padding: 14px 16px;margin-bottom: 18px;cursor: pointer;
+}
+.check-row input[type=checkbox] { width: 20px;height: 20px;accent-color: #B63185;flex-shrink: 0;margin-top: 2px;cursor: pointer; }
+.check-row label { font-size: 13px;color: rgba(255,255,255,.85);line-height: 1.6;cursor: pointer; }
+
+.btn-confirmar {
+  width: 100%;padding: 14px;border-radius: 12px;border: none;cursor: pointer;
+  font-family: 'Poppins',sans-serif;font-size: 15px;font-weight: 700;
+  background: #B63185;color: #fff;transition: all .25s;
+  display: flex;align-items: center;justify-content: center;gap: 8px;margin-bottom: 10px;
+}
+.btn-confirmar:hover:not(:disabled) { background: #9A2470;transform: translateY(-2px); }
+.btn-confirmar:disabled { opacity: .5;cursor: not-allowed; }
+
+.btn-wa {
+  width: 100%;padding: 11px;border-radius: 12px;border: 1px solid rgba(255,255,255,.2);cursor: pointer;
+  font-family: 'Poppins',sans-serif;font-size: 13px;font-weight: 600;
+  background: transparent;color: rgba(255,255,255,.75);transition: all .25s;
+  display: flex;align-items: center;justify-content: center;gap: 8px;
+}
+.btn-wa:hover { background: rgba(37,211,102,.15);border-color: rgba(37,211,102,.4);color: #fff; }
+
+/* SUCCESS */
+.firma-success { display: none;text-align: center;padding: 10px 0; }
+.success-circle {
+  width: 64px;height: 64px;border-radius: 50%;
+  background: rgba(26,122,74,.2);border: 2px solid rgba(26,122,74,.4);
+  margin: 0 auto 14px;display: flex;align-items: center;justify-content: center;font-size: 1.8rem;
+}
+.firma-success h4 { font-size: 18px;font-weight: 800;color: #fff;margin-bottom: 6px; }
+.firma-success p { font-size: 13px;color: rgba(255,255,255,.7);margin-bottom: 18px;line-height: 1.6; }
+.confirm-card {
+  background: rgba(255,255,255,.08);border: 1px solid rgba(255,255,255,.18);
+  border-radius: 12px;padding: 14px 16px;text-align: left;
+}
+.confirm-row { display: flex;justify-content: space-between;gap: 8px;padding: 6px 0;border-bottom: 1px solid rgba(255,255,255,.07);font-size: 13px; }
+.confirm-row:last-child { border-bottom: none; }
+.confirm-lbl { color: rgba(255,255,255,.55); }
+.confirm-val { color: #fff;font-weight: 600; }
+
+/* ── FOOTER ── */
+.footer {
+  background: #0C0C55;padding: 22px 56px;
+  display: flex;align-items: center;justify-content: space-between;
+}
+.footer-company { font-size: 13px;font-weight: 700;color: #fff; }
+.footer-sub { font-size: 11px;color: rgba(255,255,255,.4);margin-top: 2px; }
+.footer-right { font-size: 12px;font-style: italic;color: rgba(255,255,255,.55);text-align: right;max-width: 340px;line-height: 1.5; }
+.footer-right span { color: #B63185;font-weight: 600;font-style: normal; }
+
+@media(max-width:640px){
+  .header{padding:32px 24px 28px}
+  .body{padding:28px 24px 36px}
+  .intro-strip{padding:16px 24px}
+  .prep-grid,.firma-fields,.water-grid{grid-template-columns:1fr}
+  .firma-section{padding:28px 24px 32px}
+  .footer{padding:18px 24px;flex-direction:column;gap:10px;text-align:center}
+  .footer-right{text-align:center}
+  .header-inner{flex-direction:column;text-align:center}
+  .header-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <svg width="78" height="78" viewBox="0 0 78 78" fill="none">
+        <circle cx="39" cy="39" r="36" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
+        <path d="M39 7C62 7,69 22,69 39C69 56,58 68,39 69" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M39 15C58 15,63 28,63 39C63 50,55 61,39 62" stroke="rgba(182,49,133,.55)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <text x="39" y="36" text-anchor="middle" fill="#B63185" font-family="Poppins,Arial,sans-serif" font-weight="800" font-size="13">Amigas</text>
+        <text x="39" y="49" text-anchor="middle" fill="white" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="10">Cleaning</text>
+        <text x="39" y="58" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Poppins,Arial,sans-serif" font-size="6.5">SERVICES LLC</text>
+      </svg>
+      <div class="header-text">
+        <p class="header-eyebrow">Protocolo Técnico · Actividad Madre</p>
+        <h1 class="header-title">El Arte del<br><span>Trapeado Correcto</span></h1>
+        <p class="header-sub">Técnica de Limpieza Nivel 1 · Entrenamiento 30 días</p>
+        <div class="header-badge"><span class="badge-dot"></span>Paso a paso · Aprende bien desde el inicio</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-strip">
+    <span class="ico">💬</span>
+    <p>Trapear parece sencillo — y lo es, cuando se hace con criterio. Este protocolo te enseña exactamente <strong>cómo leer el agua, cuándo cambiarla y cómo saber que un piso quedó realmente limpio.</strong> Dominar esto es dominar uno de los pilares del servicio.</p>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <div class="prep-box">
+      <p class="prep-title">🧺 Antes de comenzar — lo que necesitas</p>
+      <div class="prep-grid">
+        <div class="prep-item"><span class="p-ico">🪣</span><div class="p-text"><strong>Cubeta a la mitad</strong><span>Nunca llena — mitad de agua limpia</span></div></div>
+        <div class="prep-item"><span class="p-ico">🧴</span><div class="p-text"><strong>Producto correcto</strong><span>Morphy Oil (madera) o Bona (vinilo)</span></div></div>
+        <div class="prep-item"><span class="p-ico">🎨</span><div class="p-text"><strong>Trapo según área</strong><span>Azul o verde — nunca intercambiar</span></div></div>
+        <div class="prep-item"><span class="p-ico">👁️</span><div class="p-text"><strong>Ojo activo</strong><span>Observar el agua después de cada pasada</span></div></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="sec-label">El protocolo paso a paso</p>
+      <div class="steps">
+        <div class="step s1">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <p class="step-title">Prepara la cubeta con el producto</p>
+            <p class="step-desc">Llena la cubeta hasta la mitad con agua limpia. Agrega el producto según el tipo de piso: <strong>Morphy Oil para madera y parqué, Bona para vinilo.</strong> Solo las gotas indicadas — más producto no significa más limpio, significa más residuo en el piso.</p>
+          </div>
+          <span class="step-ico">🪣</span>
+        </div>
+        <div class="step s2">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <p class="step-title">Primera pasada — de arriba hacia abajo del área</p>
+            <p class="step-desc">Moja bien el trapo en la cubeta, escúrrelo y haz la primera pasada. Recuerda: <strong>de izquierda a derecha, sin saltar zonas.</strong> En áreas de alta suciedad como la cocina, esta primera pasada levanta la capa principal de grasa y residuos.</p>
+          </div>
+          <span class="step-ico">🧹</span>
+        </div>
+        <div class="step s3">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <p class="step-title">Enjuaga el trapo — de verdad</p>
+            <p class="step-desc">Esto es clave: <strong>mete el trapo en la cubeta y enjuágalo completamente.</strong> No es pasarlo por encima del agua — es sumergirlo, frotarlo y escurrirlo bien. Un trapo sucio no limpia, redistribuye la suciedad en todo el piso.</p>
+          </div>
+          <span class="step-ico">💧</span>
+        </div>
+        <div class="step s4">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <p class="step-title">Revisa el color del agua antes de seguir</p>
+            <p class="step-desc">Después de enjuagar el trapo, <strong>mira el agua de la cubeta.</strong> El color del agua te dice qué sigue. Esta revisión toma 3 segundos y evita trapear con agua sucia sin saberlo. Ver la tabla de abajo. 👇</p>
+          </div>
+          <span class="step-ico">🔍</span>
+        </div>
+        <div class="step s5">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <p class="step-title">Última pasada — el cierre del piso</p>
+            <p class="step-desc">Con agua limpia o agua aún usable, haz la pasada final. Esta es la que el cliente siente cuando camina: <strong>sin residuos, sin manchas, sin olor a trapo sucio.</strong> Si el piso no estaba muy sucio, a veces una sola cubeta alcanza para todo el espacio.</p>
+          </div>
+          <span class="step-ico">✨</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="water-title">🪣 ¿Qué dice el color del agua?</p>
+      <div class="water-grid">
+        <div class="water-card wc1"><span class="water-emoji">💧</span><p class="water-label">Agua clara</p><p class="water-action"><strong>✓ Sigue usándola</strong>El piso no estaba muy sucio. La cubeta alcanza para más.</p></div>
+        <div class="water-card wc2"><span class="water-emoji">🌊</span><p class="water-label">Agua turbia</p><p class="water-action"><strong>⚠ Una pasada más</strong>Todavía sirve. Observa de nuevo al enjuagar el trapo.</p></div>
+        <div class="water-card wc3"><span class="water-emoji">🟫</span><p class="water-label">Agua café oscura</p><p class="water-action"><strong>✗ Cámbiala ya</strong>Tirarla y llenarla de nuevo. La última pasada siempre con agua limpia.</p></div>
+      </div>
+    </div>
+
+    <div class="honesty-box">
+      <span class="honesty-ico">🤝</span>
+      <div>
+        <p class="honesty-label">Confianza profesional</p>
+        <p class="honesty-title">Si no lo hiciste — dilo. Siempre.</p>
+        <p class="honesty-desc">En Amigas trabajamos con la verdad. Si el trapo no fue enjuagado, si el agua no fue cambiada — <strong>decirlo a tiempo es una fortaleza, no una debilidad.</strong> Corregir juntas toma 2 minutos. Descubrirlo en la revisión cuesta confianza.</p>
+      </div>
+    </div>
+
+    <div class="remember-box">
+      <span class="remember-ico">⭐</span>
+      <div class="remember-text">
+        <strong>La regla de oro del trapeado en Amigas</strong>
+        Antes de decir "listo", pregúntate: ¿Si yo viviera aquí, caminaría descalza en este piso sin dudarlo? Si la respuesta es sí — terminaste. Si dudas aunque sea un segundo — da una pasada más.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ FIRMA ══ -->
+  <div class="firma-section">
+    <div id="firma-form">
+      <p class="firma-label">Confirmación de lectura</p>
+      <h3 class="firma-title">Leí y entendí este protocolo</h3>
+      <p class="firma-sub">Al completar tu nombre y aceptar, confirmas que leíste y entendiste el protocolo de trapeado de Amigas Cleaning Services LLC.</p>
+
+      <div class="firma-fields">
+        <div class="field-group">
+          <label>Nombre</label>
+          <input type="text" id="f-nombre" placeholder="Tu nombre" autocomplete="given-name">
+        </div>
+        <div class="field-group">
+          <label>Apellido</label>
+          <input type="text" id="f-apellido" placeholder="Tu apellido" autocomplete="family-name">
+        </div>
+        <div class="field-group">
+          <label>Fecha</label>
+          <input type="text" id="f-fecha" readonly>
+        </div>
+        <div class="field-group">
+          <label>Hora</label>
+          <input type="text" id="f-hora" readonly>
+        </div>
+      </div>
+
+      <div class="firma-email-row">
+        <label>Correo electrónico</label>
+        <input type="email" id="f-email" placeholder="tucorreo@email.com" autocomplete="email">
+      </div>
+
+      <div class="check-row" onclick="document.getElementById('f-check').click()">
+        <input type="checkbox" id="f-check" onclick="event.stopPropagation()">
+        <label for="f-check">Leí completo el Protocolo de Trapeado de Amigas Cleaning Services LLC y entendí cada paso, incluyendo el sistema de cubeta, el enjuague del trapo y la lectura del color del agua.</label>
+      </div>
+
+      <button class="btn-confirmar" id="btn-firmar" onclick="firmar()">
+        ✅ Confirmar que lo leí
+      </button>
+      <button class="btn-wa" onclick="enviarWA()">
+        💬 Enviar confirmación por WhatsApp
+      </button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="firma-success" id="firma-success">
+      <div class="success-circle">✅</div>
+      <h4>¡Confirmación registrada!</h4>
+      <p>Gracias por tomarte el tiempo de leer. Este es el primer paso para hacer un trabajo excelente.</p>
+      <div class="confirm-card" id="confirm-data"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <p class="footer-company">Amigas Cleaning Services LLC</p>
+      <p class="footer-sub">Protocolo de formación técnica · Nivel 1</p>
+    </div>
+    <p class="footer-right">"Aprender bien desde el principio es el mayor respeto que puedes tenerle a tu propio trabajo." <span>— Amigas</span></p>
+  </div>
+
+</div>
+
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxxsi-4ISgF8-azFKRiLwwtx1GMVr5_3aQiQBk6Q5cWJ_JjkzfdVKrWqxILKDzk0bqgw/exec';
+const WA_NUMBER = '';
+const AMIGAS_EMAIL = 'procesoslumadigital@gmail.com';
+
+(function() {
+  const now = new Date();
+  document.getElementById('f-fecha').value = now.toLocaleDateString('es-US', { year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('f-hora').value = now.toLocaleTimeString('es-US', { hour:'2-digit', minute:'2-digit' });
+})();
+
+async function firmar() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const apellido = document.getElementById('f-apellido').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const acepto = document.getElementById('f-check').checked;
+  const fecha = document.getElementById('f-fecha').value;
+  const hora = document.getElementById('f-hora').value;
+
+  if (!nombre) { alert('Por favor ingresa tu nombre.'); document.getElementById('f-nombre').focus(); return; }
+  if (!apellido) { alert('Por favor ingresa tu apellido.'); document.getElementById('f-apellido').focus(); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Por favor ingresa un correo electrónico válido.'); document.getElementById('f-email').focus(); return; }
+  if (!acepto) { alert('Debes marcar la casilla para confirmar que leíste el protocolo.'); return; }
+
+  const btn = document.getElementById('btn-firmar');
+  btn.disabled = true; btn.textContent = '⏳ Enviando...';
+
+  const data = { nombre, apellido, email, fecha, hora, acepto: true, documento: 'Protocolo de Trapeado · Nivel 1', amigasEmail: AMIGAS_EMAIL };
+
+  if (APPS_SCRIPT_URL) {
+    try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', body: JSON.stringify(data) }); }
+    catch(e) { console.warn('Apps Script:', e); }
+  }
+
+  mostrarExito(nombre, apellido, email, fecha, hora);
+}
+
+function enviarWA() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const apellido = document.getElementById('f-apellido').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const acepto = document.getElementById('f-check').checked;
+  const fecha = document.getElementById('f-fecha').value;
+  const hora = document.getElementById('f-hora').value;
+
+  if (!nombre || !apellido) { alert('Completa tu nombre y apellido primero.'); return; }
+  if (!acepto) { alert('Debes marcar la casilla de aceptación.'); return; }
+
+  const msg = `✅ LECTURA CONFIRMADA\n\nDocumento: Protocolo de Trapeado · Nivel 1\nNombre: ${nombre} ${apellido}\nCorreo: ${email}\nFecha: ${fecha} · ${hora}\n\nLeí y entendí el protocolo de trapeado de Amigas Cleaning Services LLC.`;
+  const num = WA_NUMBER || '';
+  if (!num) { alert('Número de WhatsApp no configurado. Usa el botón principal.'); return; }
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
+  mostrarExito(nombre, apellido, email, fecha, hora);
+}
+
+function mostrarExito(nombre, apellido, email, fecha, hora) {
+  document.getElementById('firma-form').style.display = 'none';
+  const s = document.getElementById('firma-success');
+  s.style.display = 'block';
+  document.getElementById('confirm-data').innerHTML = `
+    <div class="confirm-row"><span class="confirm-lbl">Nombre</span><span class="confirm-val">${nombre} ${apellido}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Correo</span><span class="confirm-val">${email}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Fecha</span><span class="confirm-val">${fecha}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Hora</span><span class="confirm-val">${hora}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Documento</span><span class="confirm-val">Protocolo de Trapeado</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Estado</span><span class="confirm-val" style="color:#5DCAA5">✓ Confirmado</span></div>
+  `;
+}
+</script>
+</body>
+</html>
