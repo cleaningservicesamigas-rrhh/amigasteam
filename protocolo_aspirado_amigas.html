@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Aspirado · Amigas Cleaning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #F0EDE8;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+.card {
+  width: 100%;
+  max-width: 1080px;
+  min-height: 1350px;
+  background: #FDF8F2;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 12px 60px rgba(18,18,111,.15);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #12126F 0%, #1a1a8a 60%, #260098 100%);
+  padding: 44px 56px 38px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content:'';position:absolute;width:380px;height:380px;
+  border-radius:50%;background:rgba(182,49,133,.1);top:-100px;right:-80px;
+}
+.header::after {
+  content:'';position:absolute;width:180px;height:180px;
+  border-radius:50%;background:rgba(255,255,255,.04);bottom:-40px;left:40px;
+}
+.header-inner { position:relative;z-index:1;display:flex;align-items:center;gap:28px; }
+.header-text { flex:1; }
+.header-eyebrow { font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:6px; }
+.header-title { font-size:34px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:6px; }
+.header-title span { color:#B63185; }
+.header-sub { font-size:14px;color:rgba(255,255,255,.65);font-weight:400; }
+.header-badges { display:flex;gap:10px;flex-wrap:wrap;margin-top:14px; }
+.header-badge {
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  padding:7px 14px;border-radius:30px;
+  font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85);
+}
+.badge-dot { width:7px;height:7px;border-radius:50%;background:#5DCAA5; }
+.badge-dot.pink { background:#B63185; }
+
+/* ── GOLDEN RULE ── */
+.golden-rule {
+  background:rgba(182,49,133,.12);border-top:1px solid rgba(182,49,133,.2);
+  padding:16px 56px;display:flex;align-items:center;gap:14px;
+}
+.golden-rule .ico { font-size:1.6rem;flex-shrink:0; }
+.golden-rule p { font-size:13.5px;color:#fff;line-height:1.6; }
+.golden-rule p strong { color:#B63185;font-weight:700; }
+
+/* ── PREREQUISITE ── */
+.prereq-strip {
+  background:#fff;border-bottom:2px solid rgba(18,18,111,.06);
+  padding:22px 56px;
+}
+.prereq-label { font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#B63185;margin-bottom:12px; }
+.prereq-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+.prereq-item {
+  display:flex;align-items:center;gap:10px;
+  border-radius:10px;padding:11px 14px;font-size:13px;font-weight:500;
+}
+.prereq-item.done { background:#E8F5E9;color:#2E7D32;border:1.5px solid rgba(26,122,74,.2); }
+.prereq-item.done .pi { color:#1A7A4A; }
+.prereq-item .pi { font-size:1.2rem;flex-shrink:0; }
+.prereq-arrow {
+  text-align:center;padding:14px 56px 0;
+  font-size:13px;font-weight:600;color:#12126F;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.prereq-arrow svg { flex-shrink:0; }
+
+/* ── BODY ── */
+.body { padding:32px 56px 40px;flex:1;display:flex;flex-direction:column;gap:26px; }
+.sec-label { font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#B63185;margin-bottom:14px; }
+
+/* ── STEPS ── */
+.steps { display:flex;flex-direction:column;gap:14px; }
+.step {
+  display:flex;gap:18px;align-items:flex-start;
+  background:#fff;border-radius:14px;padding:18px 20px;
+  border:1.5px solid rgba(18,18,111,.07);position:relative;overflow:hidden;
+}
+.step::before { content:'';position:absolute;left:0;top:0;bottom:0;width:4px; }
+.step.s1::before{background:#12126F}.step.s2::before{background:#260098}
+.step.s3::before{background:#B63185}.step.s4::before{background:#1A7A4A}
+.step.s5::before{background:#D4860A}.step.s6::before{background:#6B47DC}
+.step-num {
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;flex-shrink:0;color:#fff;
+}
+.s1 .step-num{background:#12126F}.s2 .step-num{background:#260098}
+.s3 .step-num{background:#B63185}.s4 .step-num{background:#1A7A4A}
+.s5 .step-num{background:#D4860A}.s6 .step-num{background:#6B47DC}
+.step-content { flex:1; }
+.step-title { font-size:15px;font-weight:700;color:#1C1830;margin-bottom:5px; }
+.step-desc { font-size:13px;color:#666;line-height:1.75; }
+.step-desc strong { color:#12126F;font-weight:600; }
+.step-ico { font-size:1.9rem;flex-shrink:0;align-self:center; }
+
+/* ── PINITOS CALLOUT ── */
+.pinitos-box {
+  background:linear-gradient(135deg,rgba(38,0,152,.06),rgba(182,49,133,.05));
+  border:1.5px solid rgba(38,0,152,.15);border-radius:16px;padding:22px 26px;
+}
+.pinitos-title { font-size:16px;font-weight:800;color:#12126F;margin-bottom:14px;display:flex;align-items:center;gap:10px; }
+.pinitos-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+.pinito-card { border-radius:12px;padding:16px 14px;text-align:center; }
+.pc-wrong { background:#FDECEA;border:1.5px solid rgba(192,57,43,.2); }
+.pc-right { background:#E8F5E9;border:1.5px solid rgba(26,122,74,.2); }
+.pc-emoji { font-size:2.2rem;display:block;margin-bottom:8px; }
+.pc-label { font-size:12.5px;font-weight:700;margin-bottom:4px; }
+.pc-wrong .pc-label { color:#C0392B; }
+.pc-right .pc-label { color:#1A7A4A; }
+.pc-desc { font-size:12px;line-height:1.55; }
+.pc-wrong .pc-desc { color:#922B21; }
+.pc-right .pc-desc { color:#2E7D32; }
+
+/* SVG Carpet illustration */
+.carpet-visual { display:flex;justify-content:center;margin-top:14px;gap:24px;flex-wrap:wrap; }
+.carpet-item { text-align:center; }
+.carpet-item p { font-size:11px;font-weight:600;margin-top:6px; }
+.carpet-item.wrong p { color:#C0392B; }
+.carpet-item.right p { color:#1A7A4A; }
+
+/* ── CABLE BOX ── */
+.cable-box {
+  background:#fff;border:1.5px solid rgba(18,18,111,.09);border-radius:14px;padding:20px 22px;
+  display:flex;gap:16px;align-items:flex-start;
+}
+.cable-ico { font-size:2rem;flex-shrink:0; }
+.cable-content .cable-title { font-size:15px;font-weight:700;color:#12126F;margin-bottom:8px; }
+.cable-steps { display:flex;flex-direction:column;gap:7px; }
+.cable-step { display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#555;line-height:1.6; }
+.cable-step .cs-num { width:22px;height:22px;border-radius:50%;background:#12126F;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px; }
+.cable-step strong { color:#12126F;font-weight:600; }
+
+/* ── CHECKLIST ── */
+.checklist-box {
+  background:linear-gradient(135deg,#12126F,#260098);
+  border-radius:16px;padding:22px 26px;
+}
+.checklist-title { font-size:15px;font-weight:800;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:10px; }
+.check-items { display:flex;flex-direction:column;gap:9px; }
+.check-item {
+  display:flex;align-items:flex-start;gap:12px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:11px 14px;cursor:pointer;transition:background .2s;
+}
+.check-item:hover { background:rgba(255,255,255,.12); }
+.check-item input[type=checkbox] { width:18px;height:18px;accent-color:#B63185;flex-shrink:0;margin-top:1px; }
+.check-item label { font-size:13px;color:rgba(255,255,255,.85);line-height:1.55;cursor:pointer; }
+
+/* ── ESCALERAS ── */
+.escaleras-box {
+  background:rgba(107,71,220,.07);border:1.5px solid rgba(107,71,220,.2);
+  border-radius:14px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start;
+}
+.escaleras-ico { font-size:1.8rem;flex-shrink:0; }
+.escaleras-content .esc-title { font-size:15px;font-weight:700;color:#4A2FB5;margin-bottom:6px; }
+.escaleras-content .esc-desc { font-size:13px;color:#555;line-height:1.7; }
+.escaleras-content .esc-desc strong { color:#4A2FB5;font-weight:600; }
+
+/* ════════════════
+   FIRMA SECTION
+════════════════ */
+.firma-section {
+  background:#12126F;padding:36px 56px 40px;
+}
+.firma-label { font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:8px; }
+.firma-title { font-size:20px;font-weight:800;color:#fff;margin-bottom:6px; }
+.firma-sub { font-size:13px;color:rgba(255,255,255,.65);margin-bottom:24px;line-height:1.6; }
+
+.firma-fields { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px; }
+.field-group { display:flex;flex-direction:column;gap:6px; }
+.field-group label { font-size:11px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px; }
+.field-group input {
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;padding:12px 14px;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:border-color .25s;
+}
+.field-group input::placeholder { color:rgba(255,255,255,.35); }
+.field-group input:focus { border-color:#B63185; }
+.field-group input[readonly] { opacity:.6;cursor:default; }
+
+.firma-email-row { margin-bottom:16px; }
+.firma-email-row label { font-size:11px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px; }
+.firma-email-row input {
+  width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;padding:12px 14px;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:border-color .25s;
+}
+.firma-email-row input::placeholder { color:rgba(255,255,255,.35); }
+.firma-email-row input:focus { border-color:#B63185; }
+
+.check-row-firma {
+  display:flex;align-items:flex-start;gap:12px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;padding:14px 16px;margin-bottom:18px;cursor:pointer;
+}
+.check-row-firma input[type=checkbox] { width:20px;height:20px;accent-color:#B63185;flex-shrink:0;margin-top:2px;cursor:pointer; }
+.check-row-firma label { font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;cursor:pointer; }
+
+.btn-confirmar {
+  width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;
+  font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;
+  background:#B63185;color:#fff;transition:all .25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;
+}
+.btn-confirmar:hover:not(:disabled) { background:#9A2470;transform:translateY(-2px); }
+.btn-confirmar:disabled { opacity:.5;cursor:not-allowed; }
+.btn-wa {
+  width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.2);cursor:pointer;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;
+  background:transparent;color:rgba(255,255,255,.75);transition:all .25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-wa:hover { background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.4);color:#fff; }
+
+/* SUCCESS */
+.firma-success { display:none;text-align:center;padding:10px 0; }
+.success-circle {
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(26,122,74,.2);border:2px solid rgba(26,122,74,.4);
+  margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+}
+.firma-success h4 { font-size:18px;font-weight:800;color:#fff;margin-bottom:6px; }
+.firma-success p { font-size:13px;color:rgba(255,255,255,.7);margin-bottom:18px;line-height:1.6; }
+.confirm-card {
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:14px 16px;text-align:left;
+}
+.confirm-row { display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px; }
+.confirm-row:last-child { border-bottom:none; }
+.confirm-lbl { color:rgba(255,255,255,.55); }
+.confirm-val { color:#fff;font-weight:600; }
+
+/* ── FOOTER ── */
+.footer { background:#0C0C55;padding:22px 56px;display:flex;align-items:center;justify-content:space-between; }
+.footer-company { font-size:13px;font-weight:700;color:#fff; }
+.footer-sub { font-size:11px;color:rgba(255,255,255,.4);margin-top:2px; }
+.footer-right { font-size:12px;font-style:italic;color:rgba(255,255,255,.55);text-align:right;max-width:340px;line-height:1.5; }
+.footer-right span { color:#B63185;font-weight:600;font-style:normal; }
+
+@media(max-width:640px){
+  .header{padding:32px 24px 28px}
+  .golden-rule,.prereq-strip{padding-left:24px;padding-right:24px}
+  .body{padding:28px 24px 36px}
+  .prereq-grid{grid-template-columns:1fr 1fr}
+  .firma-fields,.pinitos-grid{grid-template-columns:1fr}
+  .firma-section{padding:28px 24px 32px}
+  .footer{padding:18px 24px;flex-direction:column;gap:10px;text-align:center}
+  .footer-right{text-align:center}
+  .header-inner{flex-direction:column;text-align:center}
+  .header-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <svg width="78" height="78" viewBox="0 0 78 78" fill="none">
+        <circle cx="39" cy="39" r="36" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
+        <path d="M39 7C62 7,69 22,69 39C69 56,58 68,39 69" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M39 15C58 15,63 28,63 39C63 50,55 61,39 62" stroke="rgba(182,49,133,.55)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <text x="39" y="36" text-anchor="middle" fill="#B63185" font-family="Poppins,Arial,sans-serif" font-weight="800" font-size="13">Amigas</text>
+        <text x="39" y="49" text-anchor="middle" fill="white" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="10">Cleaning</text>
+        <text x="39" y="58" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Poppins,Arial,sans-serif" font-size="6.5">SERVICES LLC</text>
+      </svg>
+      <div class="header-text">
+        <p class="header-eyebrow">Protocolo Técnico · Actividad Madre</p>
+        <h1 class="header-title">El Arte de<br><span>Aspirar con Criterio</span></h1>
+        <p class="header-sub">Técnica de Limpieza Nivel 1 · Entrenamiento 30 días</p>
+        <div class="header-badges">
+          <div class="header-badge"><span class="badge-dot"></span>Sin regresar a lo limpio</div>
+          <div class="header-badge"><span class="badge-dot pink"></span>Pinitos marcados = trabajo de calidad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOLDEN RULE -->
+  <div class="golden-rule">
+    <span class="ico">⚡</span>
+    <p><strong>Regla de oro:</strong> Aspirar siempre es lo último. Una vez que pasas la aspiradora en una habitación, esa puerta se cierra y no se vuelve a abrir. Cualquier paso que se dé en la alfombra ya aspirada borra el trabajo hecho.</p>
+  </div>
+
+  <!-- PREREQUISITE -->
+  <div class="prereq-strip">
+    <p class="prereq-label">Antes de encender la aspiradora — todo esto debe estar listo</p>
+    <div class="prereq-grid">
+      <div class="prereq-item done"><span class="pi">✅</span>Camas tendidas</div>
+      <div class="prereq-item done"><span class="pi">✅</span>Todas las áreas sacudidas</div>
+      <div class="prereq-item done"><span class="pi">✅</span>Baños supervisados</div>
+      <div class="prereq-item done"><span class="pi">✅</span>Closets revisados</div>
+      <div class="prereq-item done"><span class="pi">✅</span>Áreas comunes listas</div>
+      <div class="prereq-item done"><span class="pi">✅</span>Todo en su lugar</div>
+    </div>
+    <div class="prereq-arrow">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12126F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Solo cuando todo está listo arriba → enciendes la aspiradora
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <div>
+      <p class="sec-label">El protocolo paso a paso</p>
+      <div class="steps">
+
+        <div class="step s1">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <p class="step-title">Supervisa antes de encender — los dos puntos críticos</p>
+            <p class="step-desc">Antes de arrancar la aspiradora, camina por la casa con ojos de supervisora. <strong>Revisa cada closet</strong> — que estén cerrados o en el estado en que el cliente los dejó. <strong>Verifica cada baño</strong> — que estén terminados, limpios y listos. Esto es crucial porque <strong>una vez que aspiras una habitación, no puedes volver a entrar.</strong></p>
+          </div>
+          <span class="step-ico">👁️</span>
+        </div>
+
+        <div class="step s2">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <p class="step-title">El protocolo del cable — de adentro hacia afuera</p>
+            <p class="step-desc">Empieza desde el punto más lejano de la salida. <strong>Ve "pagando" el cable</strong> a medida que avanzas — nunca lo dejes todo suelto desde el inicio. El objetivo es llegar a la salida con el cable recogido sin tener que <strong>entrar de regreso a desconectar</strong>, porque cualquier paso en la alfombra ya aspirada deja huella. El cable dicta tu ruta de salida.</p>
+          </div>
+          <span class="step-ico">🔌</span>
+        </div>
+
+        <div class="step s3">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <p class="step-title">Los pinitos — la firma visual del trabajo bien hecho</p>
+            <p class="step-desc">Los "pinitos" son las marcas que deja la aspiradora en la alfombra — como líneas paralelas perfectas. <strong>Deben quedar bien definidos y uniformes.</strong> Avanza siempre <strong>hacia atrás</strong>, de modo que tus pies no toquen lo que ya aspiras. Ver la guía visual abajo 👇</p>
+          </div>
+          <span class="step-ico">✨</span>
+        </div>
+
+        <div class="step s4">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <p class="step-title">Cierre de habitación — apagar, cerrar, no volver</p>
+            <p class="step-desc">Al terminar cada habitación: <strong>apaga la luz, cierra la puerta.</strong> Puerta cerrada significa "este cuarto está hecho." Nadie entra ahí después — ni tú, ni ninguna compañera. Si alguien necesita entrar después por alguna razón, hay que aspirar de nuevo esa área antes de cerrar el servicio.</p>
+          </div>
+          <span class="step-ico">🚪</span>
+        </div>
+
+        <div class="step s5">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <p class="step-title">Pasillos — siempre al final de todas las habitaciones</p>
+            <p class="step-desc">Los pasillos conectan todas las habitaciones, por eso se aspiran <strong>de último</strong>. Si los aspiras antes, el tráfico entre cuartos deja huellas. Espera a que <strong>todas las puertas estén cerradas</strong>, luego aspira el pasillo completo de un extremo al otro con los mismos pinitos.</p>
+          </div>
+          <span class="step-ico">🏠</span>
+        </div>
+
+        <div class="step s6">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <p class="step-title">Escaleras — de arriba hacia abajo, peinando las barbas</p>
+            <p class="step-desc">Cuando las escaleras tienen alfombra, tapetes o carpeta: aspira <strong>de arriba hacia abajo</strong>, escalón por escalón. En cada escalón, <strong>peina las "barbas"</strong> — el borde de la alfombra donde se acumula más pelusa y suciedad. Pasa la aspiradora en el sentido de la fibra para que quede peinado y uniforme.</p>
+          </div>
+          <span class="step-ico">🪜</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PINITOS VISUAL -->
+    <div class="pinitos-box">
+      <p class="pinitos-title">✨ Los Pinitos — así se ve la diferencia</p>
+      <div class="pinitos-grid">
+        <div class="pinito-card pc-wrong">
+          <span class="pc-emoji">❌</span>
+          <p class="pc-label">INCORRECTO</p>
+          <p class="pc-desc">Pisas lo que ya aspiras. Las huellas quedan marcadas. Los pinitos desaparecen. El trabajo se ve descuidado.</p>
+          <!-- SVG: footprints on carpet -->
+          <svg width="100%" viewBox="0 0 200 80" style="margin-top:10px">
+            <rect x="0" y="0" width="200" height="80" rx="8" fill="#FDE8E8"/>
+            <!-- carpet lines - messy -->
+            <line x1="10" y1="15" x2="190" y2="15" stroke="#F1948A" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="10" y1="28" x2="190" y2="28" stroke="#F1948A" stroke-width="1.5" stroke-dasharray="2,5"/>
+            <line x1="10" y1="41" x2="190" y2="41" stroke="#F1948A" stroke-width="1.5" stroke-dasharray="5,2"/>
+            <line x1="10" y1="54" x2="190" y2="54" stroke="#F1948A" stroke-width="1.5" stroke-dasharray="3,4"/>
+            <line x1="10" y1="67" x2="190" y2="67" stroke="#F1948A" stroke-width="1.5" stroke-dasharray="6,1"/>
+            <!-- footprints -->
+            <ellipse cx="80" cy="35" rx="9" ry="14" fill="rgba(192,57,43,.3)" transform="rotate(-15,80,35)"/>
+            <ellipse cx="100" cy="50" rx="9" ry="14" fill="rgba(192,57,43,.3)" transform="rotate(15,100,50)"/>
+            <ellipse cx="120" cy="35" rx="9" ry="14" fill="rgba(192,57,43,.3)" transform="rotate(-10,120,35)"/>
+          </svg>
+        </div>
+        <div class="pinito-card pc-right">
+          <span class="pc-emoji">✅</span>
+          <p class="pc-label">CORRECTO</p>
+          <p class="pc-desc">Avanzas hacia atrás. Los pinitos quedan perfectos, uniformes. Ninguna huella. El cliente lo nota.</p>
+          <!-- SVG: perfect carpet lines -->
+          <svg width="100%" viewBox="0 0 200 80" style="margin-top:10px">
+            <rect x="0" y="0" width="200" height="80" rx="8" fill="#E8F5E9"/>
+            <!-- carpet lines - perfect -->
+            <line x1="10" y1="15" x2="190" y2="15" stroke="#66BB6A" stroke-width="1.8"/>
+            <line x1="10" y1="28" x2="190" y2="28" stroke="#66BB6A" stroke-width="1.8"/>
+            <line x1="10" y1="41" x2="190" y2="41" stroke="#66BB6A" stroke-width="1.8"/>
+            <line x1="10" y1="54" x2="190" y2="54" stroke="#66BB6A" stroke-width="1.8"/>
+            <line x1="10" y1="67" x2="190" y2="67" stroke="#66BB6A" stroke-width="1.8"/>
+            <!-- star -->
+            <text x="100" y="48" text-anchor="middle" font-size="20">⬆️</text>
+            <text x="100" y="70" text-anchor="middle" fill="#1A7A4A" font-size="9" font-weight="700" font-family="Poppins,Arial,sans-serif">hacia atrás</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- CABLE -->
+    <div class="cable-box">
+      <span class="cable-ico">🔌</span>
+      <div class="cable-content">
+        <p class="cable-title">El cable — cómo manejarlo sin arruinar el trabajo</p>
+        <div class="cable-steps">
+          <div class="cable-step"><span class="cs-num">1</span><span>Empieza desde el cuarto <strong>más alejado</strong> del tomacorriente de la salida.</span></div>
+          <div class="cable-step"><span class="cs-num">2</span><span>Conecta y <strong>paga el cable</strong> (dejando exceso controlado) hacia el pasillo mientras aspiras.</span></div>
+          <div class="cable-step"><span class="cs-num">3</span><span>Al terminar el cuarto, el cable ya está afuera — <strong>cierra la puerta sin entrar de nuevo.</strong></span></div>
+          <div class="cable-step"><span class="cs-num">4</span><span>Mueve el cable por el pasillo mientras avanzas hacia la salida — <strong>nunca lo jales hacia adentro de lo ya aspirado.</strong></span></div>
+          <div class="cable-step"><span class="cs-num">5</span><span>Llega a la salida, desconecta desde ahí — la alfombra queda <strong>perfecta, sin rastro de cable ni de pasos.</strong></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESCALERAS -->
+    <div class="escaleras-box">
+      <span class="escaleras-ico">🪜</span>
+      <div class="escaleras-content">
+        <p class="esc-title">Escaleras con alfombra — el detalle que marca la diferencia</p>
+        <p class="esc-desc">Aspira <strong>de arriba hacia abajo</strong>, escalón por escalón. En cada uno: primero el plano horizontal (donde pisas), luego el vertical (la cara del escalón). Al terminar cada escalón, usa el cabezal para <strong>peinar las "barbas"</strong> — el fleco o borde de la alfombra — pasando en la dirección de la fibra. Cuando queda bien peinado, la alfombra se ve <strong>cuidada y completa, no cortada a medias.</strong></p>
+      </div>
+    </div>
+
+    <!-- CHECKLIST INTERACTIVO -->
+    <div class="checklist-box">
+      <p class="checklist-title">🔍 Antes de decir "terminé" — marca todo esto</p>
+      <div class="check-items">
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Supervisé baños y closets antes de encender la aspiradora</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Manejé el cable hacia la salida — no entré a desconectar</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Los pinitos quedaron marcados y sin huellas de pasos</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Apagué la luz y cerré la puerta al terminar cada habitación</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Aspiré el pasillo después de cerrar todas las puertas</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Aspiré las escaleras de arriba hacia abajo peinando las barbas</label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ FIRMA ══ -->
+  <div class="firma-section">
+    <div id="firma-form">
+      <p class="firma-label">Confirmación de lectura</p>
+      <h3 class="firma-title">Leí y entendí este protocolo</h3>
+      <p class="firma-sub">Al completar tu nombre y aceptar, confirmas que leíste y entendiste el protocolo de aspirado de Amigas Cleaning Services LLC.</p>
+
+      <div class="firma-fields">
+        <div class="field-group">
+          <label>Nombre</label>
+          <input type="text" id="f-nombre" placeholder="Tu nombre" autocomplete="given-name">
+        </div>
+        <div class="field-group">
+          <label>Apellido</label>
+          <input type="text" id="f-apellido" placeholder="Tu apellido" autocomplete="family-name">
+        </div>
+        <div class="field-group">
+          <label>Fecha</label>
+          <input type="text" id="f-fecha" readonly>
+        </div>
+        <div class="field-group">
+          <label>Hora</label>
+          <input type="text" id="f-hora" readonly>
+        </div>
+      </div>
+
+      <div class="firma-email-row">
+        <label>Correo electrónico</label>
+        <input type="email" id="f-email" placeholder="tucorreo@email.com" autocomplete="email">
+      </div>
+
+      <div class="check-row-firma" onclick="document.getElementById('f-check').click()">
+        <input type="checkbox" id="f-check" onclick="event.stopPropagation()">
+        <label for="f-check">Leí completo el Protocolo de Aspirado de Amigas Cleaning Services LLC y entendí la secuencia correcta, el manejo del cable, la técnica de los pinitos y el protocolo de escaleras.</label>
+      </div>
+
+      <button class="btn-confirmar" id="btn-firmar" onclick="firmar()">
+        ✅ Confirmar que lo leí
+      </button>
+      <button class="btn-wa" onclick="enviarWA()">
+        💬 Enviar confirmación por WhatsApp
+      </button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="firma-success" id="firma-success">
+      <div class="success-circle">✅</div>
+      <h4>¡Confirmación registrada!</h4>
+      <p>Gracias por tomarte el tiempo de leer. Ahora ya sabes cómo dejar cada alfombra impecable.</p>
+      <div class="confirm-card" id="confirm-data"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <p class="footer-company">Amigas Cleaning Services LLC</p>
+      <p class="footer-sub">Protocolo de formación técnica · Nivel 1</p>
+    </div>
+    <p class="footer-right">"Los pinitos perfectos no son un detalle — son la prueba de que alguien hizo su trabajo con orgullo." <span>— Amigas</span></p>
+  </div>
+
+</div>
+
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxxsi-4ISgF8-azFKRiLwwtx1GMVr5_3aQiQBk6Q5cWJ_JjkzfdVKrWqxILKDzk0bqgw/exec';
+const WA_NUMBER = '';
+const AMIGAS_EMAIL = 'procesoslumadigital@gmail.com';
+
+(function() {
+  const now = new Date();
+  document.getElementById('f-fecha').value = now.toLocaleDateString('es-US', {year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('f-hora').value = now.toLocaleTimeString('es-US', {hour:'2-digit',minute:'2-digit'});
+})();
+
+async function firmar() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const apellido = document.getElementById('f-apellido').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const acepto = document.getElementById('f-check').checked;
+  const fecha = document.getElementById('f-fecha').value;
+  const hora = document.getElementById('f-hora').value;
+
+  if (!nombre) { alert('Por favor ingresa tu nombre.'); document.getElementById('f-nombre').focus(); return; }
+  if (!apellido) { alert('Por favor ingresa tu apellido.'); document.getElementById('f-apellido').focus(); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Por favor ingresa un correo electrónico válido.'); document.getElementById('f-email').focus(); return; }
+  if (!acepto) { alert('Debes marcar la casilla para confirmar que leíste el protocolo.'); return; }
+
+  const btn = document.getElementById('btn-firmar');
+  btn.disabled = true; btn.textContent = '⏳ Enviando...';
+
+  const data = { nombre, apellido, email, fecha, hora, acepto: true, documento: 'Protocolo de Aspirado · Nivel 1', amigasEmail: AMIGAS_EMAIL };
+
+  if (APPS_SCRIPT_URL) {
+    try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', body: JSON.stringify(data) }); }
+    catch(e) { console.warn('Apps Script:', e); }
+  }
+
+  mostrarExito(nombre, apellido, email, fecha, hora);
+}
+
+function enviarWA() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const apellido = document.getElementById('f-apellido').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const acepto = document.getElementById('f-check').checked;
+  const fecha = document.getElementById('f-fecha').value;
+  const hora = document.getElementById('f-hora').value;
+
+  if (!nombre || !apellido) { alert('Completa tu nombre y apellido primero.'); return; }
+  if (!acepto) { alert('Debes marcar la casilla de aceptación.'); return; }
+
+  const msg = `✅ LECTURA CONFIRMADA\n\nDocumento: Protocolo de Aspirado · Nivel 1\nNombre: ${nombre} ${apellido}\nCorreo: ${email}\nFecha: ${fecha} · ${hora}\n\nLeí y entendí el protocolo de aspirado de Amigas Cleaning Services LLC.`;
+  const num = WA_NUMBER || '';
+  if (!num) { alert('Número de WhatsApp no configurado. Usa el botón principal.'); return; }
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
+  mostrarExito(nombre, apellido, email, fecha, hora);
+}
+
+function mostrarExito(nombre, apellido, email, fecha, hora) {
+  document.getElementById('firma-form').style.display = 'none';
+  const s = document.getElementById('firma-success');
+  s.style.display = 'block';
+  document.getElementById('confirm-data').innerHTML = `
+    <div class="confirm-row"><span class="confirm-lbl">Nombre</span><span class="confirm-val">${nombre} ${apellido}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Correo</span><span class="confirm-val">${email}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Fecha</span><span class="confirm-val">${fecha}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Hora</span><span class="confirm-val">${hora}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Documento</span><span class="confirm-val">Protocolo de Aspirado</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Estado</span><span class="confirm-val" style="color:#5DCAA5">✓ Confirmado</span></div>
+  `;
+}
+</script>
+</body>
+</html>
