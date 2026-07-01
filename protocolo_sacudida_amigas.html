@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Sacudida · Amigas Cleaning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #F0EDE8;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+.card {
+  width: 100%;
+  max-width: 1080px;
+  min-height: 1350px;
+  background: #FDF8F2;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 12px 60px rgba(18,18,111,.15);
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg,#12126F 0%,#1a1a8a 55%,#260098 100%);
+  padding: 44px 56px 38px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before { content:'';position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(182,49,133,.1);top:-90px;right:-70px; }
+.header::after { content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04);bottom:-30px;left:50px; }
+.header-inner { position:relative;z-index:1;display:flex;align-items:center;gap:28px; }
+.header-text { flex:1; }
+.header-eyebrow { font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:6px; }
+.header-title { font-size:34px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:6px; }
+.header-title span { color:#B63185; }
+.header-sub { font-size:14px;color:rgba(255,255,255,.65); }
+.header-badges { display:flex;gap:10px;flex-wrap:wrap;margin-top:14px; }
+.header-badge { display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:30px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85); }
+.bdot { width:7px;height:7px;border-radius:50%; }
+
+/* GOLDEN RULE */
+.golden-rule { background:rgba(182,49,133,.12);border-top:1px solid rgba(182,49,133,.2);padding:16px 56px;display:flex;align-items:center;gap:14px; }
+.golden-rule .ico { font-size:1.6rem;flex-shrink:0; }
+.golden-rule p { font-size:13.5px;color:#fff;line-height:1.6; }
+.golden-rule p strong { color:#B63185;font-weight:700; }
+
+/* 3-TOOL SYSTEM */
+.tools-section { background:#fff;border-bottom:2px solid rgba(18,18,111,.06);padding:26px 56px; }
+.sec-label { font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#B63185;margin-bottom:14px; }
+.tools-trio { display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px; }
+.tool-card { border-radius:14px;padding:18px 16px;text-align:center;position:relative;overflow:hidden; }
+.tool-card::before { content:'';position:absolute;top:0;left:0;right:0;height:4px; }
+.tc1 { background:linear-gradient(135deg,rgba(18,18,111,.06),rgba(38,0,152,.03));border:1.5px solid rgba(18,18,111,.12); }
+.tc1::before { background:linear-gradient(90deg,#12126F,#260098); }
+.tc2 { background:linear-gradient(135deg,rgba(33,150,243,.07),rgba(21,101,192,.03));border:1.5px solid rgba(33,150,243,.2); }
+.tc2::before { background:#1565C0; }
+.tc3 { background:linear-gradient(135deg,rgba(33,150,243,.04),rgba(21,101,192,.02));border:1.5px solid rgba(33,150,243,.15); }
+.tc3::before { background:#42A5F5; }
+.tool-step { width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px; }
+.tc1 .tool-step { background:#12126F; }
+.tc2 .tool-step { background:#1565C0; }
+.tc3 .tool-step { background:#42A5F5; }
+.tool-emoji { font-size:2rem;display:block;margin-bottom:8px; }
+.tool-name { font-size:14px;font-weight:800;margin-bottom:4px; }
+.tc1 .tool-name { color:#12126F; }
+.tc2 .tool-name,.tc3 .tool-name { color:#1565C0; }
+.tool-desc { font-size:11.5px;line-height:1.55;color:#666; }
+.tool-tag { display:inline-block;margin-top:8px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px; }
+.tc1 .tool-tag { background:rgba(18,18,111,.1);color:#12126F; }
+.tc2 .tool-tag { background:rgba(21,101,192,.1);color:#1565C0; }
+.tc3 .tool-tag { background:rgba(66,165,245,.15);color:#1565C0; }
+
+/* BODY */
+.body { padding:32px 56px 40px;flex:1;display:flex;flex-direction:column;gap:26px; }
+
+/* STEPS */
+.steps { display:flex;flex-direction:column;gap:13px; }
+.step { display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:14px;padding:18px 20px;border:1.5px solid rgba(18,18,111,.07);position:relative;overflow:hidden; }
+.step::before { content:'';position:absolute;left:0;top:0;bottom:0;width:4px; }
+.s1::before{background:#12126F}.s2::before{background:#1565C0}
+.s3::before{background:#42A5F5}.s4::before{background:#B63185}.s5::before{background:#1A7A4A}
+.step-num { width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0;color:#fff; }
+.s1 .step-num{background:#12126F}.s2 .step-num{background:#1565C0}
+.s3 .step-num{background:#42A5F5}.s4 .step-num{background:#B63185}.s5 .step-num{background:#1A7A4A}
+.step-content { flex:1; }
+.step-title { font-size:15px;font-weight:700;color:#1C1830;margin-bottom:5px; }
+.step-desc { font-size:13px;color:#666;line-height:1.75; }
+.step-desc strong { color:#12126F;font-weight:600; }
+.step-ico { font-size:1.9rem;flex-shrink:0;align-self:center; }
+
+/* AREAS GRID */
+.areas-title { font-size:15px;font-weight:800;color:#12126F;margin-bottom:14px;display:flex;align-items:center;gap:9px; }
+.areas-grid { display:grid;grid-template-columns:1fr 1fr;gap:11px; }
+.area-card { background:#fff;border:1.5px solid rgba(18,18,111,.08);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start; }
+.area-card .a-ico { font-size:1.5rem;flex-shrink:0; }
+.area-card .a-text strong { display:block;font-size:13.5px;font-weight:700;color:#12126F;margin-bottom:3px; }
+.area-card .a-text span { font-size:12px;color:#777;line-height:1.55; }
+.area-card .a-tool { display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700; }
+.at-sw { background:rgba(18,18,111,.08);color:#12126F; }
+.at-hum { background:rgba(21,101,192,.1);color:#1565C0; }
+.at-sec { background:rgba(66,165,245,.15);color:#0D47A1; }
+.at-all { background:rgba(182,49,133,.1);color:#B63185; }
+
+/* SECUENCIA VISUAL */
+.seq-box { background:linear-gradient(135deg,rgba(18,18,111,.04),rgba(38,0,152,.03));border:1.5px solid rgba(18,18,111,.1);border-radius:16px;padding:20px 24px; }
+.seq-title { font-size:15px;font-weight:800;color:#12126F;margin-bottom:14px;display:flex;align-items:center;gap:9px; }
+.seq-row { display:flex;align-items:center;gap:0; }
+.seq-step { flex:1;text-align:center;padding:0 6px; }
+.seq-emoji { font-size:1.8rem;display:block;margin-bottom:6px; }
+.seq-lbl { font-size:12px;font-weight:700;color:#12126F;display:block;margin-bottom:3px; }
+.seq-sub { font-size:10.5px;color:#888;line-height:1.45; }
+.seq-arrow { font-size:1.4rem;color:#B63185;flex-shrink:0;padding:0 2px; }
+
+/* QUALITY CALLOUT */
+.quality-box { background:linear-gradient(135deg,#12126F,#260098);border-radius:16px;padding:22px 26px;display:flex;gap:18px;align-items:flex-start; }
+.quality-ico { font-size:2.2rem;flex-shrink:0; }
+.quality-lbl { font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:6px; }
+.quality-title { font-size:16px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.3; }
+.quality-desc { font-size:13px;color:rgba(255,255,255,.75);line-height:1.7; }
+.quality-desc strong { color:#fff;font-weight:700; }
+
+/* CHECKLIST */
+.checklist-box { background:rgba(18,18,111,.04);border:1.5px solid rgba(18,18,111,.1);border-radius:14px;padding:20px 22px; }
+.checklist-title { font-size:15px;font-weight:700;color:#12126F;margin-bottom:13px;display:flex;align-items:center;gap:9px; }
+.check-items { display:flex;flex-direction:column;gap:9px; }
+.check-item { display:flex;align-items:flex-start;gap:12px;background:#fff;border:1.5px solid rgba(18,18,111,.08);border-radius:10px;padding:11px 14px;cursor:pointer;transition:border-color .2s; }
+.check-item:hover { border-color:#B63185; }
+.check-item input[type=checkbox] { width:18px;height:18px;accent-color:#B63185;flex-shrink:0;margin-top:1px; }
+.check-item label { font-size:13px;color:#444;line-height:1.55;cursor:pointer; }
+
+/* FIRMA */
+.firma-section { background:#12126F;padding:36px 56px 40px; }
+.firma-label { font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:8px; }
+.firma-title { font-size:20px;font-weight:800;color:#fff;margin-bottom:6px; }
+.firma-sub { font-size:13px;color:rgba(255,255,255,.65);margin-bottom:24px;line-height:1.6; }
+.firma-fields { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px; }
+.field-group { display:flex;flex-direction:column;gap:6px; }
+.field-group label { font-size:11px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px; }
+.field-group input { background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 14px;color:#fff;font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:border-color .25s; }
+.field-group input::placeholder { color:rgba(255,255,255,.35); }
+.field-group input:focus { border-color:#B63185; }
+.field-group input[readonly] { opacity:.6;cursor:default; }
+.firma-email-row { margin-bottom:16px; }
+.firma-email-row label { font-size:11px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px; }
+.firma-email-row input { width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 14px;color:#fff;font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:border-color .25s; }
+.firma-email-row input::placeholder { color:rgba(255,255,255,.35); }
+.firma-email-row input:focus { border-color:#B63185; }
+.check-row-firma { display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:14px 16px;margin-bottom:18px;cursor:pointer; }
+.check-row-firma input[type=checkbox] { width:20px;height:20px;accent-color:#B63185;flex-shrink:0;margin-top:2px;cursor:pointer; }
+.check-row-firma label { font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;cursor:pointer; }
+.btn-confirmar { width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;background:#B63185;color:#fff;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px; }
+.btn-confirmar:hover:not(:disabled) { background:#9A2470;transform:translateY(-2px); }
+.btn-confirmar:disabled { opacity:.5;cursor:not-allowed; }
+.btn-wa { width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;background:transparent;color:rgba(255,255,255,.75);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px; }
+.btn-wa:hover { background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.4);color:#fff; }
+.firma-success { display:none;text-align:center;padding:10px 0; }
+.success-circle { width:64px;height:64px;border-radius:50%;background:rgba(26,122,74,.2);border:2px solid rgba(26,122,74,.4);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem; }
+.firma-success h4 { font-size:18px;font-weight:800;color:#fff;margin-bottom:6px; }
+.firma-success p { font-size:13px;color:rgba(255,255,255,.7);margin-bottom:18px;line-height:1.6; }
+.confirm-card { background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;text-align:left; }
+.confirm-row { display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px; }
+.confirm-row:last-child { border-bottom:none; }
+.confirm-lbl { color:rgba(255,255,255,.55); }
+.confirm-val { color:#fff;font-weight:600; }
+
+/* FOOTER */
+.footer { background:#0C0C55;padding:22px 56px;display:flex;align-items:center;justify-content:space-between; }
+.footer-company { font-size:13px;font-weight:700;color:#fff; }
+.footer-sub { font-size:11px;color:rgba(255,255,255,.4);margin-top:2px; }
+.footer-right { font-size:12px;font-style:italic;color:rgba(255,255,255,.55);text-align:right;max-width:340px;line-height:1.5; }
+.footer-right span { color:#B63185;font-weight:600;font-style:normal; }
+
+@media(max-width:640px){
+  .header,.golden-rule,.firma-section,.footer,.tools-section{padding-left:24px;padding-right:24px}
+  .body{padding:28px 24px 36px}
+  .tools-trio,.areas-grid,.firma-fields{grid-template-columns:1fr}
+  .header-title{font-size:26px}
+  .header-inner{flex-direction:column;text-align:center}
+  .seq-row{flex-direction:column;gap:8px}
+  .seq-arrow{transform:rotate(90deg)}
+  .footer{flex-direction:column;gap:10px;text-align:center}
+  .footer-right{text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <svg width="78" height="78" viewBox="0 0 78 78" fill="none">
+        <circle cx="39" cy="39" r="36" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
+        <path d="M39 7C62 7,69 22,69 39C69 56,58 68,39 69" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M39 15C58 15,63 28,63 39C63 50,55 61,39 62" stroke="rgba(182,49,133,.55)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <text x="39" y="36" text-anchor="middle" fill="#B63185" font-family="Poppins,Arial,sans-serif" font-weight="800" font-size="13">Amigas</text>
+        <text x="39" y="49" text-anchor="middle" fill="white" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="10">Cleaning</text>
+        <text x="39" y="58" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Poppins,Arial,sans-serif" font-size="6.5">SERVICES LLC</text>
+      </svg>
+      <div class="header-text">
+        <p class="header-eyebrow">Protocolo Técnico · Actividad Madre</p>
+        <h1 class="header-title">La Sacudida<br><span>Profesional</span></h1>
+        <p class="header-sub">Técnica de Limpieza Nivel 1 · Entrenamiento 30 días</p>
+        <div class="header-badges">
+          <div class="header-badge"><span class="bdot" style="background:#5DCAA5"></span>Sistema de 3 herramientas</div>
+          <div class="header-badge"><span class="bdot" style="background:#B63185"></span>Sin polvo · Sin marcas · Brillante</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOLDEN RULE -->
+  <div class="golden-rule">
+    <span class="ico">⚡</span>
+    <p><strong>Regla de oro:</strong> La sacudida siempre va <strong>antes de aspirar y antes de trapear.</strong> El polvo que sacudimos cae al piso — si ya aspiras primero, tienes que hacerlo dos veces.</p>
+  </div>
+
+  <!-- 3-TOOL SYSTEM -->
+  <div class="tools-section">
+    <p class="sec-label">El sistema de 3 herramientas — siempre juntas, en este orden</p>
+    <div class="tools-trio">
+      <div class="tool-card tc1">
+        <div class="tool-step">1</div>
+        <span class="tool-emoji">🪣</span>
+        <p class="tool-name">Swiffer</p>
+        <p class="tool-desc">Pasa primero. Recoge el polvo suelto de todas las superficies sin empujarlo al aire.</p>
+        <span class="tool-tag">SIEMPRE PRIMERO</span>
+      </div>
+      <div class="tool-card tc2">
+        <div class="tool-step">2</div>
+        <span class="tool-emoji">🔵</span>
+        <p class="tool-name">Trapo Azul Húmedo</p>
+        <p class="tool-desc">Ligeramente húmedo. Levanta el polvo adherido y los residuos que el Swiffer no pudo quitar.</p>
+        <span class="tool-tag">LIGERAMENTE HÚMEDO</span>
+      </div>
+      <div class="tool-card tc3">
+        <div class="tool-step">3</div>
+        <span class="tool-emoji">💧</span>
+        <p class="tool-name">Trapo Azul Seco</p>
+        <p class="tool-desc">Borra las marcas del trapo húmedo. Deja la superficie brillante y sin rayas.</p>
+        <span class="tool-tag">EL ACABADO FINAL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SECUENCIA -->
+    <div class="seq-box">
+      <p class="seq-title">🔄 Cómo fluye el proceso en cada superficie</p>
+      <div class="seq-row">
+        <div class="seq-step">
+          <span class="seq-emoji">🪣</span>
+          <span class="seq-lbl">Swiffer</span>
+          <span class="seq-sub">Barre el polvo suelto sin dispersarlo</span>
+        </div>
+        <span class="seq-arrow">→</span>
+        <div class="seq-step">
+          <span class="seq-emoji">🔵</span>
+          <span class="seq-lbl">Trapo húmedo</span>
+          <span class="seq-sub">Levanta el polvo pegado y los residuos</span>
+        </div>
+        <span class="seq-arrow">→</span>
+        <div class="seq-step">
+          <span class="seq-emoji">💧</span>
+          <span class="seq-lbl">Trapo seco</span>
+          <span class="seq-sub">Elimina las marcas de agua · Brilla</span>
+        </div>
+        <span class="seq-arrow">→</span>
+        <div class="seq-step">
+          <span class="seq-emoji">✨</span>
+          <span class="seq-lbl">Resultado</span>
+          <span class="seq-sub">Sin polvo · Sin marcas · Impecable</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <div>
+      <p class="sec-label">El protocolo paso a paso</p>
+      <div class="steps">
+
+        <div class="step s1">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <p class="step-title">Prepara las 3 herramientas antes de entrar al área</p>
+            <p class="step-desc">Lleva siempre los tres al mismo tiempo: <strong>Swiffer listo, un trapo azul ligeramente húmedo (no empapado — solo húmedo), y un trapo azul completamente seco.</strong> No vayas y vengas buscando herramientas — eso interrumpe el flujo y deja el trabajo a medias. Si el trapo húmedo gotea, escúrrelo mejor antes de usarlo.</p>
+          </div>
+          <span class="step-ico">🎒</span>
+        </div>
+
+        <div class="step s2">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <p class="step-title">Swiffer primero — de arriba hacia abajo en todo el área</p>
+            <p class="step-desc">Empieza siempre por las <strong>partes más altas</strong>: marcos de puertas, parte superior de muebles altos, cuadros. Baja gradualmente hacia las superficies de menor altura. El Swiffer recoge el polvo suelto sin lanzarlo al aire. <strong>Nunca al revés</strong> — si sacudes abajo primero, el polvo de arriba cae sobre lo que ya limpiaste.</p>
+          </div>
+          <span class="step-ico">🪣</span>
+        </div>
+
+        <div class="step s3">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <p class="step-title">Trapo azul húmedo — donde el Swiffer no llegó</p>
+            <p class="step-desc">Las <strong>persianas</strong> acumulan polvo pegado que el Swiffer solo mueve. Pasa el trapo azul húmedo por cada lama de la persiana, y en cualquier superficie donde quede residuo visible. También en <strong>marcos de ventanas, marcos de cuadros, muebles con textura.</strong> El trapo debe estar <em>ligeramente húmedo</em> — suficiente para levantar el polvo adherido, no para mojar la superficie.</p>
+          </div>
+          <span class="step-ico">🔵</span>
+        </div>
+
+        <div class="step s4">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <p class="step-title">Trapo azul seco — inmediatamente después del húmedo</p>
+            <p class="step-desc">No esperes. <strong>Justo después de pasar el trapo húmedo, pasa el seco</strong> por la misma superficie. Esto elimina las marcas de agua y el residuo que levantó el trapo húmedo. El resultado es una superficie que <strong>brilla sin rayas y sin marcas.</strong> Este paso es lo que diferencia una sacudida básica de una sacudida de Amigas.</p>
+          </div>
+          <span class="step-ico">💧</span>
+        </div>
+
+        <div class="step s5">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <p class="step-title">Verifica antes de cerrar el área</p>
+            <p class="step-desc">Da un paso atrás y mira el área completa <strong>desde el ángulo donde la luz pega más directo.</strong> Las marcas de polvo o agua se ven con luz lateral. Si ves alguna — regresa con el trapo seco. <strong>No cierres el área hasta que esté impecable bajo cualquier ángulo de luz.</strong></p>
+          </div>
+          <span class="step-ico">👁️</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AREAS -->
+    <div>
+      <p class="areas-title">🏠 ¿Qué herramienta uso en cada área?</p>
+      <div class="areas-grid">
+
+        <div class="area-card">
+          <span class="a-ico">🪟</span>
+          <div class="a-text">
+            <strong>Persianas</strong>
+            <span>Swiffer para el polvo suelto. Trapo húmedo lama por lama para el polvo pegado. Trapo seco para brillar.</span>
+            <div><span class="a-tool at-all">🪣 + 🔵 húmedo + 💧 seco</span></div>
+          </div>
+        </div>
+
+        <div class="area-card">
+          <span class="a-ico">🖼️</span>
+          <div class="a-text">
+            <strong>Cuadros y marcos</strong>
+            <span>Swiffer primero. Trapo húmedo para bordes con polvo pegado. Trapo seco inmediatamente.</span>
+            <div><span class="a-tool at-all">🪣 + 🔵 húmedo + 💧 seco</span></div>
+          </div>
+        </div>
+
+        <div class="area-card">
+          <span class="a-ico">🚪</span>
+          <div class="a-text">
+            <strong>Marcos de puertas</strong>
+            <span>Swiffer en la parte superior (acumula mucho polvo). Trapo húmedo si hay residuo. Trapo seco para acabado.</span>
+            <div><span class="a-tool at-all">🪣 + 🔵 húmedo + 💧 seco</span></div>
+          </div>
+        </div>
+
+        <div class="area-card">
+          <span class="a-ico">🛋️</span>
+          <div class="a-text">
+            <strong>Muebles y superficies</strong>
+            <span>Swiffer para polvo suelto. Trapo húmedo en bordes y esquinas con residuo. Trapo seco para brillo final.</span>
+            <div><span class="a-tool at-all">🪣 + 🔵 húmedo + 💧 seco</span></div>
+          </div>
+        </div>
+
+        <div class="area-card">
+          <span class="a-ico">🪞</span>
+          <div class="a-text">
+            <strong>Ventanas (marcos)</strong>
+            <span>Solo los marcos — no el vidrio. Swiffer primero. Trapo húmedo para el polvo incrustado en las ranuras.</span>
+            <div><span class="a-tool at-all">🪣 + 🔵 húmedo + 💧 seco</span></div>
+          </div>
+        </div>
+
+        <div class="area-card">
+          <span class="a-ico">💡</span>
+          <div class="a-text">
+            <strong>Áreas comunes</strong>
+            <span>Cualquier superficie horizontal o vertical que acumule polvo visible. El Swiffer alcanza áreas difíciles.</span>
+            <div><span class="a-tool at-sw">🪣 Swiffer</span> <span class="a-tool at-hum">+ 🔵 si hay residuo</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- QUALITY -->
+    <div class="quality-box">
+      <span class="quality-ico">💎</span>
+      <div>
+        <p class="quality-lbl">El estándar Amigas</p>
+        <p class="quality-title">La diferencia entre limpiar y dejar brillante</p>
+        <p class="quality-desc">Cualquiera pasa un trapo. Lo que distingue a Amigas es el <strong>trapo seco después del húmedo.</strong> Ese paso adicional de 5 segundos es la diferencia entre una superficie que "no tiene polvo" y una superficie que <strong>brilla cuando la luz la toca.</strong> Los clientes no siempre saben nombrarlo, pero lo notan — y vuelven por eso.</p>
+      </div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="checklist-box">
+      <p class="checklist-title">🔍 Antes de pasar al siguiente cuarto — marca todo</p>
+      <div class="check-items">
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Traje las 3 herramientas juntas al área (Swiffer + trapo húmedo + trapo seco)</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Empecé de arriba hacia abajo — marcos altos, cuadros, luego muebles</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Pasé el trapo húmedo por las persianas lama por lama y en áreas con residuo</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Pasé el trapo seco inmediatamente después del húmedo en cada superficie</label>
+        </div>
+        <div class="check-item" onclick="this.querySelector('input').click()">
+          <input type="checkbox"><label>Verifiqué desde un ángulo con luz — sin marcas, sin polvo visible, brilla</label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FIRMA -->
+  <div class="firma-section">
+    <div id="firma-form">
+      <p class="firma-label">Confirmación de lectura</p>
+      <h3 class="firma-title">Leí y entendí este protocolo</h3>
+      <p class="firma-sub">Al completar tu nombre y aceptar, confirmas que leíste y entendiste el protocolo de sacudida de Amigas Cleaning Services LLC.</p>
+
+      <div class="firma-fields">
+        <div class="field-group">
+          <label>Nombre</label>
+          <input type="text" id="f-nombre" placeholder="Tu nombre" autocomplete="given-name">
+        </div>
+        <div class="field-group">
+          <label>Apellido</label>
+          <input type="text" id="f-apellido" placeholder="Tu apellido" autocomplete="family-name">
+        </div>
+        <div class="field-group">
+          <label>Fecha</label>
+          <input type="text" id="f-fecha" readonly>
+        </div>
+        <div class="field-group">
+          <label>Hora</label>
+          <input type="text" id="f-hora" readonly>
+        </div>
+      </div>
+
+      <div class="firma-email-row">
+        <label>Correo electrónico</label>
+        <input type="email" id="f-email" placeholder="tucorreo@email.com" autocomplete="email">
+      </div>
+
+      <div class="check-row-firma" onclick="document.getElementById('f-check').click()">
+        <input type="checkbox" id="f-check" onclick="event.stopPropagation()">
+        <label for="f-check">Leí completo el Protocolo de Sacudida de Amigas Cleaning Services LLC y entendí el sistema de 3 herramientas, el orden de trabajo de arriba hacia abajo, y la importancia del trapo seco para el acabado final.</label>
+      </div>
+
+      <button class="btn-confirmar" id="btn-firmar" onclick="firmar()">
+        ✅ Confirmar que lo leí
+      </button>
+      <button class="btn-wa" onclick="enviarWA()">
+        💬 Enviar confirmación por WhatsApp
+      </button>
+    </div>
+
+    <div class="firma-success" id="firma-success">
+      <div class="success-circle">✅</div>
+      <h4>¡Confirmación registrada!</h4>
+      <p>Excelente. Ya sabes cómo dejar cada superficie brillante con el sistema correcto.</p>
+      <div class="confirm-card" id="confirm-data"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <p class="footer-company">Amigas Cleaning Services LLC</p>
+      <p class="footer-sub">Protocolo de formación técnica · Nivel 1</p>
+    </div>
+    <p class="footer-right">"Una superficie que brilla cuando la luz la toca no es suerte — es el trapo seco de quien sabe lo que hace." <span>— Amigas</span></p>
+  </div>
+
+</div>
+
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxxsi-4ISgF8-azFKRiLwwtx1GMVr5_3aQiQBk6Q5cWJ_JjkzfdVKrWqxILKDzk0bqgw/exec';
+const WA_NUMBER = '';
+const AMIGAS_EMAIL = 'procesoslumadigital@gmail.com';
+
+(function() {
+  const now = new Date();
+  document.getElementById('f-fecha').value = now.toLocaleDateString('es-US', {year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('f-hora').value = now.toLocaleTimeString('es-US', {hour:'2-digit',minute:'2-digit'});
+})();
+
+async function firmar() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const apellido = document.getElementById('f-apellido').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const acepto = document.getElementById('f-check').checked;
+  const fecha = document.getElementById('f-fecha').value;
+  const hora = document.getElementById('f-hora').value;
+
+  if (!nombre) { alert('Por favor ingresa tu nombre.'); document.getElementById('f-nombre').focus(); return; }
+  if (!apellido) { alert('Por favor ingresa tu apellido.'); document.getElementById('f-apellido').focus(); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Por favor ingresa un correo electrónico válido.'); document.getElementById('f-email').focus(); return; }
+  if (!acepto) { alert('Debes marcar la casilla para confirmar que leíste el protocolo.'); return; }
+
+  const btn = document.getElementById('btn-firmar');
+  btn.disabled = true; btn.textContent = '⏳ Enviando...';
+
+  const data = { nombre, apellido, email, fecha, hora, acepto: true, documento: 'Protocolo de Sacudida · Nivel 1', amigasEmail: AMIGAS_EMAIL };
+  if (APPS_SCRIPT_URL) {
+    try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', body: JSON.stringify(data) }); }
+    catch(e) { console.warn('Apps Script:', e); }
+  }
+  mostrarExito(nombre, apellido, email, fecha, hora);
+}
+
+function enviarWA() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const apellido = document.getElementById('f-apellido').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const acepto = document.getElementById('f-check').checked;
+  const fecha = document.getElementById('f-fecha').value;
+  const hora = document.getElementById('f-hora').value;
+
+  if (!nombre || !apellido) { alert('Completa tu nombre y apellido primero.'); return; }
+  if (!acepto) { alert('Debes marcar la casilla de aceptación.'); return; }
+
+  const msg = `✅ LECTURA CONFIRMADA\n\nDocumento: Protocolo de Sacudida · Nivel 1\nNombre: ${nombre} ${apellido}\nCorreo: ${email}\nFecha: ${fecha} · ${hora}\n\nLeí y entendí el protocolo de sacudida de Amigas Cleaning Services LLC.`;
+  const num = WA_NUMBER || '';
+  if (!num) { alert('Número de WhatsApp no configurado.'); return; }
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
+  mostrarExito(nombre, apellido, email, fecha, hora);
+}
+
+function mostrarExito(nombre, apellido, email, fecha, hora) {
+  document.getElementById('firma-form').style.display = 'none';
+  const s = document.getElementById('firma-success');
+  s.style.display = 'block';
+  document.getElementById('confirm-data').innerHTML = `
+    <div class="confirm-row"><span class="confirm-lbl">Nombre</span><span class="confirm-val">${nombre} ${apellido}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Correo</span><span class="confirm-val">${email}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Fecha</span><span class="confirm-val">${fecha}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Hora</span><span class="confirm-val">${hora}</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Documento</span><span class="confirm-val">Protocolo de Sacudida</span></div>
+    <div class="confirm-row"><span class="confirm-lbl">Estado</span><span class="confirm-val" style="color:#5DCAA5">✓ Confirmado</span></div>
+  `;
+}
+</script>
+</body>
+</html>
