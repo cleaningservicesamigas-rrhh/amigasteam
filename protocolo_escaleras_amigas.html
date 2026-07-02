@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Escaleras · Amigas Cleaning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#F0EDE8;display:flex;justify-content:center;padding:40px 20px;min-height:100vh}
+.card{width:100%;max-width:1080px;background:#FDF8F2;border-radius:28px;overflow:hidden;box-shadow:0 12px 60px rgba(18,18,111,.15);display:flex;flex-direction:column}
+.header{background:linear-gradient(135deg,#7B3F00,#A0522D 55%,#5C2E00);padding:44px 56px 38px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(182,49,133,.08);top:-90px;right:-70px}
+.hi{position:relative;z-index:1;display:flex;align-items:center;gap:28px}
+.ht{flex:1}
+.ey{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,200,120,.9);margin-bottom:6px}
+.htit{font-size:32px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:6px}
+.htit span{color:#FFC878}
+.hsub{font-size:13.5px;color:rgba(255,255,255,.65)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 13px;border-radius:30px;font-size:11px;font-weight:600;color:rgba(255,255,255,.85)}
+.bdot{width:7px;height:7px;border-radius:50%}
+.gold{background:rgba(123,63,0,.2);border-top:1px solid rgba(255,200,120,.2);padding:15px 56px;display:flex;align-items:center;gap:13px}
+.gold p{font-size:13px;color:#fff;line-height:1.6}
+.gold p strong{color:#FFC878;font-weight:700}
+.body{padding:32px 56px 40px;flex:1;display:flex;flex-direction:column;gap:22px}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#7B3F00;margin-bottom:12px}
+.dir-box{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid rgba(123,63,0,.2);border-radius:14px;padding:18px 22px}
+.dir-arrow{font-size:2.5rem;flex-shrink:0}
+.dir-txt{flex:1}
+.dir-title{font-size:15px;font-weight:800;color:#7B3F00;margin-bottom:5px}
+.dir-sub{font-size:12.5px;color:#666;line-height:1.65}
+.dir-sub strong{color:#7B3F00;font-weight:700}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:13px;padding:16px 18px;border:1.5px solid rgba(123,63,0,.1);position:relative;overflow:hidden}
+.step::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.s1::before{background:#7B3F00}.s2::before{background:#B63185}.s3::before{background:#12126F}
+.s4::before{background:#1A7A4A}.s5::before{background:#D4860A}
+.sn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;color:#fff}
+.s1 .sn{background:#7B3F00}.s2 .sn{background:#B63185}.s3 .sn{background:#12126F}
+.s4 .sn{background:#1A7A4A}.s5 .sn{background:#D4860A}
+.sc{flex:1}.st{font-size:14px;font-weight:700;color:#1C1830;margin-bottom:4px}
+.sd{font-size:12.5px;color:#666;line-height:1.75}.sd strong{color:#7B3F00;font-weight:600}
+.si{font-size:1.7rem;flex-shrink:0;align-self:center}
+.variant-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vg{background:#fff;border:1.5px solid rgba(123,63,0,.15);border-radius:13px;padding:16px}
+.vg-head{font-size:13px;font-weight:800;color:#7B3F00;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.vg-items{display:flex;flex-direction:column;gap:7px}
+.vi{font-size:12px;color:#555;line-height:1.6;display:flex;align-items:flex-start;gap:7px}
+.vi::before{content:'→';color:#7B3F00;font-weight:700;flex-shrink:0}
+.callout{border-left:4px solid #7B3F00;background:rgba(123,63,0,.05);border-radius:0 10px 10px 0;padding:13px 15px;font-size:13px;color:#444;line-height:1.75}
+.callout strong{color:#7B3F00;font-weight:700}
+.callout.danger{border-color:#C0392B;background:rgba(192,57,43,.06)}
+.callout.danger strong{color:#C0392B}
+.qbox{background:linear-gradient(135deg,#7B3F00,#5C2E00);border-radius:16px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+.qi{font-size:2rem;flex-shrink:0}
+.ql{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,200,120,.9);margin-bottom:5px}
+.qt{font-size:15px;font-weight:800;color:#fff;margin-bottom:5px;line-height:1.3}
+.qd{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.7}
+.qd strong{color:#fff;font-weight:700}
+.chk-box{background:rgba(123,63,0,.05);border:1.5px solid rgba(123,63,0,.15);border-radius:14px;padding:18px 20px}
+.chk-title{font-size:14px;font-weight:700;color:#7B3F00;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.chk-items{display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid rgba(123,63,0,.1);border-radius:9px;padding:10px 12px;cursor:pointer;transition:border-color .2s}
+.ci:hover{border-color:#B63185}
+.ci input{width:17px;height:17px;accent-color:#B63185;flex-shrink:0;margin-top:1px}
+.ci label{font-size:12.5px;color:#444;line-height:1.55;cursor:pointer}
+.firma-section{background:#12126F;padding:32px 56px 38px}
+.fl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:7px}
+.ft{font-size:19px;font-weight:800;color:#fff;margin-bottom:5px}
+.fs{font-size:12.5px;color:rgba(255,255,255,.65);margin-bottom:22px;line-height:1.6}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+.fg input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:13.5px;outline:none;transition:border-color .25s}
+.fg input::placeholder{color:rgba(255,255,255,.35)}
+.fg input:focus{border-color:#B63185}
+.fg input[readonly]{opacity:.6;cursor:default}
+.fer{margin-bottom:14px}
+.fer label{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px}
+.fer input{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:13.5px;outline:none;transition:border-color .25s}
+.fer input::placeholder{color:rgba(255,255,255,.35)}
+.fer input:focus{border-color:#B63185}
+.cfr{display:flex;align-items:flex-start;gap:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:11px;padding:13px 15px;margin-bottom:16px;cursor:pointer}
+.cfr input{width:19px;height:19px;accent-color:#B63185;flex-shrink:0;margin-top:2px;cursor:pointer}
+.cfr label{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.6;cursor:pointer}
+.bcf{width:100%;padding:13px;border-radius:11px;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;background:#B63185;color:#fff;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:9px}
+.bcf:hover:not(:disabled){background:#9A2470;transform:translateY(-2px)}
+.bcf:disabled{opacity:.5;cursor:not-allowed}
+.bwa{width:100%;padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;background:transparent;color:rgba(255,255,255,.75);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px}
+.bwa:hover{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.4);color:#fff}
+.fok{display:none;text-align:center;padding:8px 0}
+.sok{width:60px;height:60px;border-radius:50%;background:rgba(26,122,74,.2);border:2px solid rgba(26,122,74,.4);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.fok h4{font-size:17px;font-weight:800;color:#fff;margin-bottom:5px}
+.fok p{font-size:12.5px;color:rgba(255,255,255,.7);margin-bottom:16px;line-height:1.6}
+.cc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:13px 15px;text-align:left}
+.cr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px}
+.cr:last-child{border-bottom:none}
+.cl2{color:rgba(255,255,255,.55)}.cv{color:#fff;font-weight:600}
+.footer{background:#4A2400;padding:20px 56px;display:flex;align-items:center;justify-content:space-between}
+.fc{font-size:12.5px;font-weight:700;color:#fff}
+.fsub{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:2px}
+.fr{font-size:11.5px;font-style:italic;color:rgba(255,255,255,.55);text-align:right;max-width:340px;line-height:1.5}
+.fr span{color:#FFC878;font-weight:600;font-style:normal}
+@media(max-width:640px){.header,.gold,.body,.firma-section,.footer{padding-left:24px;padding-right:24px}.htit{font-size:24px}.ff{grid-template-columns:1fr}.variant-grid{grid-template-columns:1fr}.footer{flex-direction:column;gap:10px;text-align:center}.fr{text-align:center}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="header">
+  <div class="hi">
+    <svg width="74" height="74" viewBox="0 0 74 74" fill="none"><circle cx="37" cy="37" r="34" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/><path d="M37 6C59 6,66 20,66 37" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M37 13C56 13,61 26,61 37" stroke="rgba(255,200,120,.55)" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="37" y="34" text-anchor="middle" fill="#FFC878" font-family="Poppins,sans-serif" font-weight="800" font-size="12">Amigas</text><text x="37" y="46" text-anchor="middle" fill="white" font-family="Poppins,sans-serif" font-weight="700" font-size="9.5">Cleaning</text><text x="37" y="55" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Poppins,sans-serif" font-size="6">SERVICES LLC</text></svg>
+    <div class="ht">
+      <p class="ey">Protocolo de Área · Cuaderno de Áreas</p>
+      <h1 class="htit">Escaleras —<br><span>De Arriba Hacia Abajo, Siempre</span></h1>
+      <p class="hsub">Pasamanos, Escalones, Tapete, Zócalos · 5 fases</p>
+      <div class="badges"><div class="badge"><span class="bdot" style="background:#FFC878"></span>Top → Bottom</div><div class="badge"><span class="bdot" style="background:#B63185"></span>Pasamanos primero</div></div>
+    </div>
+  </div>
+</div>
+<div class="gold"><span style="font-size:1.5rem;flex-shrink:0">⚡</span><p><strong>Las escaleras tienen una regla absoluta: siempre de arriba hacia abajo.</strong> Si aspiras de abajo hacia arriba, el polvo que sueltas en los escalones superiores cae sobre los que ya limpiaste. Hay que subir al tope y bajar limpiando — sin excepción.</p></div>
+<div class="body">
+
+<div class="dir-box">
+  <span class="dir-arrow">⬇️</span>
+  <div class="dir-txt">
+    <p class="dir-title">Dirección de trabajo — SIEMPRE de arriba hacia abajo</p>
+    <p class="dir-sub">Empieza desde el <strong>piso superior</strong> y termina en el <strong>piso de abajo.</strong> Esto aplica para: sacudir el pasamanos, aspirar los escalones, limpiar los zócalos y trapear (si aplica). El polvo siempre cae hacia abajo — trabaja a su favor.</p>
+  </div>
+</div>
+
+<div>
+  <p class="sec-lbl">El protocolo paso a paso</p>
+  <div class="steps">
+    <div class="step s1"><div class="sn">1</div><div class="sc"><p class="st">Pasamanos / barandal — de arriba hacia abajo</p><p class="sd">El pasamanos es la superficie de mayor contacto en toda la escalera. Con <strong>trapo azul húmedo con multiuso</strong>, limpia el pasamanos completo de arriba hacia abajo — incluyendo los barrotes verticales (balaustres). <strong>Seca con trapo azul seco inmediatamente</strong> — el pasamanos mojado es peligroso y deja marcas. Si es de madera oscura, verifica que no queden rayas de agua.</p></div><span class="si">🤚</span></div>
+    <div class="step s2"><div class="sn">2</div><div class="sc"><p class="st">Sacudida de balaustres, molduras y parte trasera de escalones</p><p class="sd">Con el Swiffer o trapo azul seco: <strong>sacude los balaustres verticales uno por uno</strong>, las molduras decorativas si las hay, y la parte trasera/vertical de cada escalón (el contraescalón). Aquí se acumula polvo que nadie nota — hasta que el cliente se agacha y lo ve. <strong>Revisa también las esquinas donde el escalón se une a la pared.</strong></p></div><span class="si">🧹</span></div>
+    <div class="step s3"><div class="sn">3</div><div class="sc"><p class="st">Aspirado de escalones — según tipo de superficie</p><p class="sd">Usa el accesorio de mano/cepillo de la aspiradora, no el tubo largo. Trabaja <strong>de arriba hacia abajo, un escalón a la vez.</strong> Aspira la superficie horizontal del escalón + la unión con la pared lateral. Pasa dos veces si hay alfombra. <strong>En escalones con tapete pegado:</strong> peina las "barbas" del tapete con el cepillo — igual que en los pasillos.</p></div><span class="si">🌀</span></div>
+    <div class="step s4"><div class="sn">4</div><div class="sc"><p class="st">Zócalos (baseboards) a lo largo de la escalera</p><p class="sd">Los zócalos de la pared que corre junto a la escalera acumulan polvo y telarañas. Con trapo azul húmedo (bien escurrido), <strong>limpia el zócalo de arriba hacia abajo, sección por sección.</strong> Si hay manchas de huellas o suciedad puntual: trapo azul con multiuso. Seca con trapo seco. No dejes humedad cerca de la madera.</p></div><span class="si">📏</span></div>
+    <div class="step s5"><div class="sn">5</div><div class="sc"><p class="st">Superficie de escalones — piso duro o alfombra</p><p class="sd">Después del aspirado, si los escalones son de piso duro: pasa un <strong>trapo húmedo bien escurrido</strong> (trapo amarillo o azul limpio) por la superficie de cada escalón. Si hay grasa o mancha puntual, multiuso y trapo. <strong>Los escalones húmedos son peligrosos</strong> — asegúrate que estén completamente secos antes de bajar tú misma y antes de que el cliente llegue.</p></div><span class="si">🏠</span></div>
+  </div>
+</div>
+
+<div>
+  <p class="sec-lbl">Tipo de superficie — ajusta la técnica</p>
+  <div class="variant-grid">
+    <div class="vg">
+      <p class="vg-head">🟫 Escalones de madera / piso duro</p>
+      <div class="vg-items">
+        <div class="vi">Aspira los residuos sólidos primero</div>
+        <div class="vi">Trapo húmedo bien escurrido para limpiar</div>
+        <div class="vi">Seca completamente — la madera no tolera agua</div>
+        <div class="vi">Si hay barniz o cera: solo trapo seco o Swiffer</div>
+      </div>
+    </div>
+    <div class="vg">
+      <p class="vg-head">🟦 Escalones con alfombra / tapete</p>
+      <div class="vg-items">
+        <div class="vi">Accesorio de cepillo de la aspiradora</div>
+        <div class="vi">Dos pasadas mínimo en escalones de alto tráfico</div>
+        <div class="vi">Peina las barbas del tapete si las hay</div>
+        <div class="vi">NO uses trapo húmedo sobre alfombra</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="callout danger">
+  <strong>SEGURIDAD:</strong> Nunca dejes escalones húmedos sin avisar. Si el cliente puede llegar mientras los escalones están mojados, pon una señal visible o avísale. La resbalada en una escalera es un accidente grave.
+</div>
+
+<div class="callout">
+  <strong>Telarañas en esquinas superiores:</strong> La esquina donde la pared se une al techo al inicio y final de la escalera es un imán para telarañas. Revísala siempre y limpia con el Swiffer extendido o un trapo en palo largo.
+</div>
+
+<div class="qbox">
+  <span class="qi">🪜</span>
+  <div>
+    <p class="ql">La prueba de las escaleras</p>
+    <p class="qt">Mira desde el piso de abajo hacia arriba</p>
+    <p class="qd">Una vez terminadas, <strong>párate en el piso de abajo y mira hacia arriba por la escalera.</strong> ¿El pasamanos brilla? ¿Los escalones se ven uniformes y limpios? ¿Los balaustres están libres de polvo? Desde esa perspectiva se ven todas las manchas y el polvo que queda. <strong>Si algo llama la atención — súbete y corrígelo.</strong></p>
+  </div>
+</div>
+
+<div class="chk-box">
+  <p class="chk-title">🔍 Checklist de salida — Escaleras</p>
+  <div class="chk-items">
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Trabajé de arriba hacia abajo en todo momento</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Pasamanos limpio y completamente seco</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Balaustres sacudidos — incluyendo los detrás y las bases</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Contraescalones (parte trasera de cada escalón) sin polvo</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Escalones aspirados — doble pasada si tienen tapete</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Zócalos a lo largo de la escalera limpios y secos</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Escalones de piso duro: secos antes de dejar el área</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Telarañas en esquinas superiores eliminadas</label></div>
+  </div>
+</div>
+
+</div>
+<div class="firma-section">
+  <div id="firma-form">
+    <p class="fl">Confirmación de lectura</p>
+    <h3 class="ft">Leí y entendí este protocolo</h3>
+    <p class="fs">Al confirmar, aceptas que leíste el protocolo de escaleras de Amigas Cleaning Services LLC.</p>
+    <div class="ff">
+      <div class="fg"><label>Nombre</label><input type="text" id="fn" placeholder="Tu nombre"></div>
+      <div class="fg"><label>Apellido</label><input type="text" id="fa" placeholder="Tu apellido"></div>
+      <div class="fg"><label>Fecha</label><input type="text" id="fd" readonly></div>
+      <div class="fg"><label>Hora</label><input type="text" id="fh" readonly></div>
+    </div>
+    <div class="fer"><label>Correo electrónico</label><input type="email" id="fe" placeholder="tucorreo@email.com"></div>
+    <div class="cfr" onclick="document.getElementById('fc').click()"><input type="checkbox" id="fc" onclick="event.stopPropagation()"><label for="fc">Leí completo el Protocolo de Escaleras de Amigas Cleaning Services LLC, incluyendo la dirección de trabajo, las variantes de superficie y las precauciones de seguridad.</label></div>
+    <button class="bcf" id="btnf" onclick="firmar()">✅ Confirmar que lo leí</button>
+    <button class="bwa" onclick="enviarWA()">💬 Enviar por WhatsApp</button>
+  </div>
+  <div class="fok" id="fok"><div class="sok">✅</div><h4>¡Confirmación registrada!</h4><p>Siempre de arriba hacia abajo — esa es la clave.</p><div class="cc" id="ccd"></div></div>
+</div>
+<div class="footer">
+  <div><p class="fc">Amigas Cleaning Services LLC</p><p class="fsub">Protocolo de Área · Escaleras</p></div>
+  <p class="fr">"Las escaleras no tienen atajos — ni en la limpieza." <span>— Amigas</span></p>
+</div>
+</div>
+<script>
+const SU='https://script.google.com/macros/s/AKfycbwxxsi-4ISgF8-azFKRiLwwtx1GMVr5_3aQiQBk6Q5cWJ_JjkzfdVKrWqxILKDzk0bqgw/exec';
+const WA='';const AE='procesoslumadigital@gmail.com';
+(function(){const n=new Date();document.getElementById('fd').value=n.toLocaleDateString('es-US',{year:'numeric',month:'long',day:'numeric'});document.getElementById('fh').value=n.toLocaleTimeString('es-US',{hour:'2-digit',minute:'2-digit'});})();
+async function firmar(){const n=document.getElementById('fn').value.trim(),a=document.getElementById('fa').value.trim(),e=document.getElementById('fe').value.trim(),c=document.getElementById('fc').checked,d=document.getElementById('fd').value,h=document.getElementById('fh').value;if(!n){alert('Ingresa tu nombre.');return}if(!a){alert('Ingresa tu apellido.');return}if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){alert('Ingresa un correo válido.');return}if(!c){alert('Marca la casilla.');return}const b=document.getElementById('btnf');b.disabled=true;b.textContent='⏳ Enviando...';try{await fetch(SU,{method:'POST',mode:'no-cors',body:JSON.stringify({nombre:n,apellido:a,email:e,fecha:d,hora:h,acepto:true,documento:'Protocolo de Escaleras',amigasEmail:AE})})}catch(x){}mostrar(n,a,e,d,h);}
+function enviarWA(){const n=document.getElementById('fn').value.trim(),a=document.getElementById('fa').value.trim(),e=document.getElementById('fe').value.trim(),c=document.getElementById('fc').checked,d=document.getElementById('fd').value,h=document.getElementById('fh').value;if(!n||!a){alert('Completa nombre y apellido.');return}if(!c){alert('Marca la casilla.');return}if(!WA){alert('WhatsApp no configurado.');return}window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`✅ LECTURA CONFIRMADA\n\nDocumento: Protocolo de Escaleras\nNombre: ${n} ${a}\nCorreo: ${e}\nFecha: ${d} · ${h}`)},'_blank');mostrar(n,a,e,d,h);}
+function mostrar(n,a,e,d,h){document.getElementById('firma-form').style.display='none';const s=document.getElementById('fok');s.style.display='block';document.getElementById('ccd').innerHTML=`<div class="cr"><span class="cl2">Nombre</span><span class="cv">${n} ${a}</span></div><div class="cr"><span class="cl2">Correo</span><span class="cv">${e}</span></div><div class="cr"><span class="cl2">Fecha</span><span class="cv">${d}</span></div><div class="cr"><span class="cl2">Hora</span><span class="cv">${h}</span></div><div class="cr"><span class="cl2">Estado</span><span class="cv" style="color:#5DCAA5">✓ Confirmado</span></div>`;}
+</script>
+</body>
+</html>

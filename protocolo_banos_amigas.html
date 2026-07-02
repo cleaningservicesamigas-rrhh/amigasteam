@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Baños · Amigas Cleaning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#F0EDE8;display:flex;justify-content:center;padding:40px 20px;min-height:100vh}
+.card{width:100%;max-width:1080px;background:#FDF8F2;border-radius:28px;overflow:hidden;box-shadow:0 12px 60px rgba(18,18,111,.15);display:flex;flex-direction:column}
+.header{background:linear-gradient(135deg,#12126F,#1a1a8a 55%,#260098);padding:44px 56px 38px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(182,49,133,.1);top:-90px;right:-70px}
+.header-inner{position:relative;z-index:1;display:flex;align-items:center;gap:28px}
+.header-text{flex:1}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:6px}
+.htitle{font-size:32px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:6px}
+.htitle span{color:#B63185}
+.hsub{font-size:13.5px;color:rgba(255,255,255,.65)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 13px;border-radius:30px;font-size:11px;font-weight:600;color:rgba(255,255,255,.85)}
+.bdot{width:7px;height:7px;border-radius:50%}
+.golden{background:rgba(182,49,133,.12);border-top:1px solid rgba(182,49,133,.2);padding:15px 56px;display:flex;align-items:center;gap:13px}
+.golden .gi{font-size:1.5rem;flex-shrink:0}
+.golden p{font-size:13px;color:#fff;line-height:1.6}
+.golden p strong{color:#B63185;font-weight:700}
+.intro{background:#fff;border-bottom:2px solid rgba(18,18,111,.06);padding:18px 56px;display:flex;align-items:center;gap:13px}
+.intro .ii{font-size:1.4rem;flex-shrink:0}
+.intro p{font-size:13px;color:#555;line-height:1.65}
+.intro p strong{color:#12126F;font-weight:700}
+.body{padding:32px 56px 40px;flex:1;display:flex;flex-direction:column;gap:22px}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#B63185;margin-bottom:12px}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:13px;padding:16px 18px;border:1.5px solid rgba(18,18,111,.07);position:relative;overflow:hidden}
+.step::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.s1::before{background:#12126F}.s2::before{background:#260098}.s3::before{background:#1565C0}
+.s4::before{background:#B63185}.s5::before{background:#1A7A4A}.s6::before{background:#D4860A}
+.s7::before{background:#6B47DC}.s8::before{background:#C0392B}.s9::before{background:#12126F}
+.snum{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;color:#fff}
+.s1 .snum{background:#12126F}.s2 .snum{background:#260098}.s3 .snum{background:#1565C0}
+.s4 .snum{background:#B63185}.s5 .snum{background:#1A7A4A}.s6 .snum{background:#D4860A}
+.s7 .snum{background:#6B47DC}.s8 .snum{background:#C0392B}.s9 .snum{background:#12126F}
+.sc{flex:1}
+.st{font-size:14px;font-weight:700;color:#1C1830;margin-bottom:4px}
+.sd{font-size:12.5px;color:#666;line-height:1.75}
+.sd strong{color:#12126F;font-weight:600}
+.si{font-size:1.7rem;flex-shrink:0;align-self:center}
+.trapos-box{background:rgba(18,18,111,.04);border:1.5px solid rgba(18,18,111,.1);border-radius:14px;padding:18px 22px}
+.trapos-title{font-size:14px;font-weight:800;color:#12126F;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.trapos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.trapo-card{border-radius:10px;padding:12px 10px;text-align:center}
+.tr{background:#FDECEA;border:1.5px solid rgba(192,57,43,.2)}.ty{background:#FFF9E6;border:1.5px solid rgba(212,134,10,.2)}
+.tb{background:#E3F2FD;border:1.5px solid rgba(21,101,192,.2)}.tg{background:#E8F5E9;border:1.5px solid rgba(26,122,74,.2)}
+.trapo-dot{width:26px;height:26px;border-radius:50%;margin:0 auto 6px}
+.tr .trapo-dot{background:#C0392B}.ty .trapo-dot{background:#D4860A}
+.tb .trapo-dot{background:#1565C0}.tg .trapo-dot{background:#1A7A4A}
+.trapo-name{font-size:11px;font-weight:700;display:block;margin-bottom:2px}
+.tr .trapo-name{color:#922B21}.ty .trapo-name{color:#8B6914}
+.tb .trapo-name{color:#0D47A1}.tg .trapo-name{color:#1A5C33}
+.trapo-use{font-size:10.5px;color:#666;line-height:1.4}
+.var-box{background:linear-gradient(135deg,rgba(107,71,220,.07),rgba(107,71,220,.03));border:1.5px solid rgba(107,71,220,.2);border-radius:14px;padding:18px 22px}
+.var-title{font-size:14px;font-weight:800;color:#4A2FB5;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.var-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.var-card{border-radius:10px;padding:14px 14px}
+.va{background:#E3F2FD;border:1.5px solid rgba(21,101,192,.2)}
+.vb{background:#E8F5E9;border:1.5px solid rgba(26,122,74,.2)}
+.var-card strong{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.va strong{color:#1565C0}.vb strong{color:#1A7A4A}
+.var-card p{font-size:12px;color:#555;line-height:1.6}
+.quality-box{background:linear-gradient(135deg,#12126F,#260098);border-radius:16px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+.qi{font-size:2rem;flex-shrink:0}
+.ql{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:6px}
+.qt{font-size:15px;font-weight:800;color:#fff;margin-bottom:5px;line-height:1.3}
+.qd{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.7}
+.qd strong{color:#fff;font-weight:700}
+.check-box{background:rgba(18,18,111,.04);border:1.5px solid rgba(18,18,111,.1);border-radius:14px;padding:18px 20px}
+.check-title{font-size:14px;font-weight:700;color:#12126F;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.check-items{display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid rgba(18,18,111,.07);border-radius:9px;padding:10px 12px;cursor:pointer;transition:border-color .2s}
+.ci:hover{border-color:#B63185}
+.ci input[type=checkbox]{width:17px;height:17px;accent-color:#B63185;flex-shrink:0;margin-top:1px}
+.ci label{font-size:12.5px;color:#444;line-height:1.55;cursor:pointer}
+.firma-section{background:#12126F;padding:32px 56px 38px}
+.fl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:7px}
+.ft{font-size:19px;font-weight:800;color:#fff;margin-bottom:5px}
+.fs{font-size:12.5px;color:rgba(255,255,255,.65);margin-bottom:22px;line-height:1.6}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+.fg input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:13.5px;outline:none;transition:border-color .25s}
+.fg input::placeholder{color:rgba(255,255,255,.35)}
+.fg input:focus{border-color:#B63185}
+.fg input[readonly]{opacity:.6;cursor:default}
+.fer{margin-bottom:14px}
+.fer label{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px}
+.fer input{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:13.5px;outline:none;transition:border-color .25s}
+.fer input::placeholder{color:rgba(255,255,255,.35)}
+.fer input:focus{border-color:#B63185}
+.cfr{display:flex;align-items:flex-start;gap:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:11px;padding:13px 15px;margin-bottom:16px;cursor:pointer}
+.cfr input[type=checkbox]{width:19px;height:19px;accent-color:#B63185;flex-shrink:0;margin-top:2px;cursor:pointer}
+.cfr label{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.6;cursor:pointer}
+.bcf{width:100%;padding:13px;border-radius:11px;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;background:#B63185;color:#fff;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:9px}
+.bcf:hover:not(:disabled){background:#9A2470;transform:translateY(-2px)}
+.bcf:disabled{opacity:.5;cursor:not-allowed}
+.bwa{width:100%;padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;background:transparent;color:rgba(255,255,255,.75);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px}
+.bwa:hover{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.4);color:#fff}
+.fok{display:none;text-align:center;padding:8px 0}
+.sok{width:60px;height:60px;border-radius:50%;background:rgba(26,122,74,.2);border:2px solid rgba(26,122,74,.4);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.fok h4{font-size:17px;font-weight:800;color:#fff;margin-bottom:5px}
+.fok p{font-size:12.5px;color:rgba(255,255,255,.7);margin-bottom:16px;line-height:1.6}
+.cc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:13px 15px;text-align:left}
+.cr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px}
+.cr:last-child{border-bottom:none}
+.cl{color:rgba(255,255,255,.55)}
+.cv{color:#fff;font-weight:600}
+.footer{background:#0C0C55;padding:20px 56px;display:flex;align-items:center;justify-content:space-between}
+.fc{font-size:12.5px;font-weight:700;color:#fff}
+.fsub{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:2px}
+.fr{font-size:11.5px;font-style:italic;color:rgba(255,255,255,.55);text-align:right;max-width:340px;line-height:1.5}
+.fr span{color:#B63185;font-weight:600;font-style:normal}
+@media(max-width:640px){.header,.golden,.intro,.body,.firma-section,.footer{padding-left:24px;padding-right:24px}.htitle{font-size:24px}.trapos-grid,.var-grid,.ff{grid-template-columns:1fr 1fr}.footer{flex-direction:column;gap:10px;text-align:center}.fr{text-align:center}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="header">
+  <div class="header-inner">
+    <svg width="74" height="74" viewBox="0 0 74 74" fill="none"><circle cx="37" cy="37" r="34" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/><path d="M37 6C59 6,66 20,66 37C66 54,55 65,37 66" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M37 13C56 13,61 26,61 37C61 48,53 58,37 59" stroke="rgba(182,49,133,.55)" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="37" y="34" text-anchor="middle" fill="#B63185" font-family="Poppins,sans-serif" font-weight="800" font-size="12">Amigas</text><text x="37" y="46" text-anchor="middle" fill="white" font-family="Poppins,sans-serif" font-weight="700" font-size="9.5">Cleaning</text><text x="37" y="55" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Poppins,sans-serif" font-size="6">SERVICES LLC</text></svg>
+    <div class="header-text">
+      <p class="eyebrow">Protocolo de Área · Cuaderno de Áreas</p>
+      <h1 class="htitle">El Baño —<br><span>El Área de Mayor Impacto</span></h1>
+      <p class="hsub">Limpieza Residencial · Nivel 1 · 9 fases</p>
+      <div class="badges">
+        <div class="badge"><span class="bdot" style="background:#5DCAA5"></span>Soak & Clean</div>
+        <div class="badge"><span class="bdot" style="background:#B63185"></span>9 fases en orden</div>
+        <div class="badge"><span class="bdot" style="background:#fff"></span>Azulejo y liso</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="golden"><span class="gi">⚡</span><p><strong>El baño es el área que más juzga el cliente.</strong> Un baño perfecto puede salvar un servicio mediocre. Un baño descuidado puede arruinar uno excelente. Aquí no hay atajos.</p></div>
+<div class="intro"><span class="ii">🧺</span><p><strong>Antes de entrar:</strong> Busca un área libre de alfombra para la canasta. Puedes ponerla en el piso del baño o en la tina. Nunca sobre alfombra — los productos manchan. Retira todos los artículos del cliente de la ducha antes de comenzar.</p></div>
+
+<div class="body">
+
+<div class="trapos-box">
+  <p class="trapos-title">🎨 Código de trapos en el baño</p>
+  <div class="trapos-grid">
+    <div class="trapo-card tr"><div class="trapo-dot"></div><span class="trapo-name">🔴 ROJO</span><span class="trapo-use">Exterior del toilet — y solo eso</span></div>
+    <div class="trapo-card ty"><div class="trapo-dot"></div><span class="trapo-name">🟡 AMARILLO</span><span class="trapo-use">Trapeado del piso del baño</span></div>
+    <div class="trapo-card tb"><div class="trapo-dot"></div><span class="trapo-name">🔵 AZUL</span><span class="trapo-use">Lavamanos, espejos, tina, vidrios</span></div>
+    <div class="trapo-card tg"><div class="trapo-dot"></div><span class="trapo-name">🟢 VERDE</span><span class="trapo-use">No aplica en baños</span></div>
+  </div>
+</div>
+
+<div>
+  <p class="sec-label">El protocolo completo · 9 fases</p>
+  <div class="steps">
+    <div class="step s1"><div class="snum">1</div><div class="sc"><p class="st">Aplicar desinfectante a remojar — ducha y toilet</p><p class="sd">Lo primero siempre: <strong>retira los artículos del cliente de la ducha</strong> y aplica el desinfectante directo a la ducha y al interior del toilet. Déjalos remojando. Este tiempo de contacto hace el trabajo mientras tú haces otras cosas. Nunca limpies antes de que el químico haya tenido tiempo de actuar.</p></div><span class="si">🧴</span></div>
+    <div class="step s2"><div class="snum">2</div><div class="sc"><p class="st">Sacudir el baño + barrer el piso</p><p class="sd">Mientras el desinfectante actúa en ducha y toilet: <strong>sacude todas las superficies del baño</strong> de arriba hacia abajo (marcos, repisas, porta papel, decoración). Luego barre el piso para retirar el polvo caído. Ahora el área está lista para los pasos húmedos.</p></div><span class="si">🪣</span></div>
+    <div class="step s3"><div class="snum">3</div><div class="sc"><p class="st">Lavamanos — desinfectante, tallado, enjuague, secado</p><p class="sd">Aplica desinfectante al lavamanos. Con <strong>esponja y jabón talla toda la taza del lavamanos</strong> y el contorno completo de la llave — allí se acumula pasta de dientes y residuo de jabón. Enjuaga muy bien. Seca el tocador con <strong>trapo azul</strong>. Si hay sarro en la llave: usa cepillo chiquito o piedra pómex.</p></div><span class="si">🚿</span></div>
+    <div class="step s4"><div class="snum">4</div><div class="sc"><p class="st">Espejos — Windex en el trapo azul, nunca directo</p><p class="sd"><strong>Rocía el Windex en el trapo azul</strong>, no sobre el espejo. Limpia el espejo de arriba hacia abajo con movimientos en S. Verifica desde un ángulo lateral con la luz encendida — allí se ven las rayas y manchas que el ángulo frontal no muestra. Sin marcas, sin rayas = espejo terminado.</p></div><span class="si">🪞</span></div>
+    <div class="step s5"><div class="snum">5</div><div class="sc"><p class="st">Toilet — interior con cepillo, exterior con trapo rojo</p><p class="sd">El desinfectante ya estuvo remojando. Usa el <strong>cepillo de toilet</strong> para fregar el interior bajo el borde del asiento. Si hay residuo exterior difícil: usa la <strong>esponja azul</strong>. El <strong>trapo rojo</strong> limpia todos los alrededores del toilet — asiento, tapa, base, costados. Limpia también el porta papel higiénico. <strong>Dobla la punta del rollo</strong> en triángulo (fold de hotel).</p></div><span class="si">🚽</span></div>
+    <div class="step s6"><div class="snum">6</div><div class="sc"><p class="st">Tina — jabón + Comet, tallado, enjuague, secado con trapo azul</p><p class="sd">Aplica jabón y Comet a la tina. <strong>Talla con esponja</strong> para remover el sarro acumulado en el contorno. Enjuaga muy bien — que no queden residuos de Comet (pueden manchar si se secan). <strong>Seca completamente con trapo azul</strong> para que brille sin manchas de agua.</p></div><span class="si">🛁</span></div>
+    <div class="step s7"><div class="snum">7</div><div class="sc"><p class="st">Ducha (azulejo) — cepillos por líneas, vidrios, enjuague con cubo</p><p class="sd"><strong>Cepillo de extensión larga</strong> para líneas de grout en las partes altas. <strong>Esponja verde grande</strong> para tallar todas las paredes. <strong>Cepillo fino</strong> para esquinas y líneas pequeñas. Para los vidrios: parte suave de la esponja azul + Bar Keepers Friend o Comet para sarro. Regadera: cepillo chiquito. Enjuague con <strong>cubo de agua + aroma de Mr. Clean</strong>. Seca paredes y vidrios. <strong>Verifica vidrios apagando y encendiendo la luz</strong> — las manchas se ven mejor así.</p></div><span class="si">🚿</span></div>
+    <div class="step s8"><div class="snum">8</div><div class="sc"><p class="st">Ducha (pared lisa) — cloro, Comet, enjuague total</p><p class="sd">Para paredes lisas sin grout: aplica <strong>cloro como desinfectante</strong>. Luego <strong>Comet + jabón + esponja</strong> para remover sarro y manchas. Cepillo pequeño en el piso si hay juntas. Enjuaga muy bien todas las paredes y la regadera — que no queden residuos de producto. <strong>Seca todo</strong> incluyendo piso y paredes.</p></div><span class="si">🧽</span></div>
+    <div class="step s9"><div class="snum">9</div><div class="sc"><p class="st">Trapeado del piso + revisión de salida</p><p class="sd">Cubeta a la mitad + media onza de aroma Mr. Clean. <strong>Trapo amarillo</strong> bien exprimido para trapear el piso. Seca con segunda toalla amarilla. Acomoda tapetes y <strong>peina las barbas</strong>. Devuelve todos los artículos del cliente a su lugar. Limpia platitos de jabón y bases de cepillos eléctricos. Verifica que <strong>nada del cliente quedó en tu canasta</strong> y que todos tus productos están en ella. Apaga luz, cierra puerta.</p></div><span class="si">🪣</span></div>
+  </div>
+</div>
+
+<div class="var-box">
+  <p class="var-title">⚠️ Dos tipos de ducha — dos técnicas</p>
+  <div class="var-grid">
+    <div class="var-card va"><strong>🔲 Ducha con azulejo</strong><p>Usa cepillos para el grout (las líneas entre azulejos). El sarro se acumula allí. Se necesitan 3 tipos de cepillo + esponja verde grande + enjuague con cubo de agua + Mr. Clean.</p></div>
+    <div class="var-card vb"><strong>⬜ Ducha con pared lisa</strong><p>Sin grout, sin cepillos de extensión. Solo cloro, Comet, esponja y enjuague muy bien. Más rápida, pero igualmente rigurosa en el enjuague total.</p></div>
+  </div>
+</div>
+
+<div class="quality-box">
+  <span class="qi">💎</span>
+  <div>
+    <p class="ql">El estándar Amigas</p>
+    <p class="qt">Vidrios y espejos — la prueba de la luz</p>
+    <p class="qd">Los vidrios de la ducha y los espejos se verifican <strong>desde diferentes ángulos y con la luz encendida Y apagada.</strong> Cuando la luz rebota desde el costado, aparecen todas las marcas que el ángulo frontal no muestra. Si apagás la luz y ves rayones — volvés con el trapo seco. Solo cuando no hay nada que corregir desde ningún ángulo, el baño está terminado.</p>
+  </div>
+</div>
+
+<div class="check-box">
+  <p class="check-title">🔍 Checklist de salida del baño</p>
+  <div class="check-items">
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Desinfectante tuvo tiempo de contacto en ducha y toilet antes de limpiar</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Lavamanos tallado, enjuagado y secado — llave sin sarro visible</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Espejo sin rayas — verificado con ángulo lateral y luz</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Toilet limpio interior y exterior — trapo rojo usado solo aquí — punta del papel doblada</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Tina tallada, enjuagada y secada con trapo azul</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Ducha: paredes, vidrios y piso limpios — verificados apagando la luz</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Piso trapeado y secado con trapo amarillo — tapetes acomodados con barbas peinadas</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Artículos del cliente en su lugar — ninguno en mi canasta</label></div>
+  </div>
+</div>
+
+</div>
+
+<div class="firma-section">
+  <div id="firma-form">
+    <p class="fl">Confirmación de lectura</p>
+    <h3 class="ft">Leí y entendí este protocolo</h3>
+    <p class="fs">Al completar tu nombre y aceptar, confirmas que leíste y entendiste el protocolo de baños de Amigas Cleaning Services LLC.</p>
+    <div class="ff">
+      <div class="fg"><label>Nombre</label><input type="text" id="fn" placeholder="Tu nombre"></div>
+      <div class="fg"><label>Apellido</label><input type="text" id="fa" placeholder="Tu apellido"></div>
+      <div class="fg"><label>Fecha</label><input type="text" id="fd" readonly></div>
+      <div class="fg"><label>Hora</label><input type="text" id="fh" readonly></div>
+    </div>
+    <div class="fer"><label>Correo electrónico</label><input type="email" id="fe" placeholder="tucorreo@email.com"></div>
+    <div class="cfr" onclick="document.getElementById('fc').click()">
+      <input type="checkbox" id="fc" onclick="event.stopPropagation()">
+      <label for="fc">Leí completo el Protocolo de Baños de Amigas Cleaning Services LLC y entendí las 9 fases, el código de trapos, la técnica para azulejo y pared lisa, y la verificación de vidrios con la luz.</label>
+    </div>
+    <button class="bcf" id="btnf" onclick="firmar()">✅ Confirmar que lo leí</button>
+    <button class="bwa" onclick="enviarWA()">💬 Enviar por WhatsApp</button>
+  </div>
+  <div class="fok" id="fok">
+    <div class="sok">✅</div>
+    <h4>¡Confirmación registrada!</h4>
+    <p>Ahora conoces el estándar de baños de Amigas. Aplícalo en cada servicio.</p>
+    <div class="cc" id="ccd"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div><p class="fc">Amigas Cleaning Services LLC</p><p class="fsub">Protocolo de Área · Baños · Nivel 1</p></div>
+  <p class="fr">"Un baño perfecto no necesita que el cliente lo nombre — lo siente cuando entra." <span>— Amigas</span></p>
+</div>
+</div>
+
+<script>
+const SU='https://script.google.com/macros/s/AKfycbwxxsi-4ISgF8-azFKRiLwwtx1GMVr5_3aQiQBk6Q5cWJ_JjkzfdVKrWqxILKDzk0bqgw/exec';
+const WA='';const AE='procesoslumadigital@gmail.com';
+(function(){const n=new Date();document.getElementById('fd').value=n.toLocaleDateString('es-US',{year:'numeric',month:'long',day:'numeric'});document.getElementById('fh').value=n.toLocaleTimeString('es-US',{hour:'2-digit',minute:'2-digit'});})();
+async function firmar(){
+  const n=document.getElementById('fn').value.trim(),a=document.getElementById('fa').value.trim(),e=document.getElementById('fe').value.trim(),c=document.getElementById('fc').checked,d=document.getElementById('fd').value,h=document.getElementById('fh').value;
+  if(!n){alert('Ingresa tu nombre.');document.getElementById('fn').focus();return}
+  if(!a){alert('Ingresa tu apellido.');document.getElementById('fa').focus();return}
+  if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){alert('Ingresa un correo válido.');document.getElementById('fe').focus();return}
+  if(!c){alert('Marca la casilla de aceptación.');return}
+  const b=document.getElementById('btnf');b.disabled=true;b.textContent='⏳ Enviando...';
+  try{await fetch(SU,{method:'POST',mode:'no-cors',body:JSON.stringify({nombre:n,apellido:a,email:e,fecha:d,hora:h,acepto:true,documento:'Protocolo de Baños · Nivel 1',amigasEmail:AE})})}catch(x){}
+  mostrar(n,a,e,d,h);
+}
+function enviarWA(){
+  const n=document.getElementById('fn').value.trim(),a=document.getElementById('fa').value.trim(),e=document.getElementById('fe').value.trim(),c=document.getElementById('fc').checked,d=document.getElementById('fd').value,h=document.getElementById('fh').value;
+  if(!n||!a){alert('Completa nombre y apellido.');return}if(!c){alert('Marca la casilla.');return}
+  if(!WA){alert('WhatsApp no configurado.');return}
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`✅ LECTURA CONFIRMADA\n\nDocumento: Protocolo de Baños · Nivel 1\nNombre: ${n} ${a}\nCorreo: ${e}\nFecha: ${d} · ${h}\n\nLeí y entendí el protocolo de baños de Amigas Cleaning Services LLC.`)},'_blank');
+  mostrar(n,a,e,d,h);
+}
+function mostrar(n,a,e,d,h){
+  document.getElementById('firma-form').style.display='none';
+  const s=document.getElementById('fok');s.style.display='block';
+  document.getElementById('ccd').innerHTML=`<div class="cr"><span class="cl">Nombre</span><span class="cv">${n} ${a}</span></div><div class="cr"><span class="cl">Correo</span><span class="cv">${e}</span></div><div class="cr"><span class="cl">Fecha</span><span class="cv">${d}</span></div><div class="cr"><span class="cl">Hora</span><span class="cv">${h}</span></div><div class="cr"><span class="cl">Documento</span><span class="cv">Protocolo de Baños</span></div><div class="cr"><span class="cl">Estado</span><span class="cv" style="color:#5DCAA5">✓ Confirmado</span></div>`;
+}
+</script>
+</body>
+</html>

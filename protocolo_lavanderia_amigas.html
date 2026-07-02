@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Lavandería · Amigas Cleaning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#F0EDE8;display:flex;justify-content:center;padding:40px 20px;min-height:100vh}
+.card{width:100%;max-width:1080px;background:#FDF8F2;border-radius:28px;overflow:hidden;box-shadow:0 12px 60px rgba(18,18,111,.15);display:flex;flex-direction:column}
+.header{background:linear-gradient(135deg,#1565C0,#1976D2 55%,#0D47A1);padding:44px 56px 38px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(182,49,133,.08);top:-90px;right:-70px}
+.hi{position:relative;z-index:1;display:flex;align-items:center;gap:28px}
+.ht{flex:1}
+.ey{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(120,200,255,.9);margin-bottom:6px}
+.htit{font-size:32px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:6px}
+.htit span{color:#78C8FF}
+.hsub{font-size:13.5px;color:rgba(255,255,255,.65)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 13px;border-radius:30px;font-size:11px;font-weight:600;color:rgba(255,255,255,.85)}
+.bdot{width:7px;height:7px;border-radius:50%}
+.gold{background:rgba(21,101,192,.2);border-top:1px solid rgba(120,200,255,.2);padding:15px 56px;display:flex;align-items:center;gap:13px}
+.gold p{font-size:13px;color:#fff;line-height:1.6}
+.gold p strong{color:#78C8FF;font-weight:700}
+.body{padding:32px 56px 40px;flex:1;display:flex;flex-direction:column;gap:22px}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#1565C0;margin-bottom:12px}
+.lav-rule{background:linear-gradient(135deg,rgba(21,101,192,.08),rgba(21,101,192,.04));border:2px solid rgba(21,101,192,.15);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:4px}
+.lav-rule .ico{font-size:2rem;flex-shrink:0}
+.lav-rule-txt{flex:1;font-size:13px;color:#333;line-height:1.7}
+.lav-rule-txt strong{color:#1565C0;font-weight:700}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:13px;padding:16px 18px;border:1.5px solid rgba(21,101,192,.1);position:relative;overflow:hidden}
+.step::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.s1::before{background:#1565C0}.s2::before{background:#B63185}.s3::before{background:#1A7A4A}
+.s4::before{background:#D4860A}.s5::before{background:#12126F}.s6::before{background:#1565C0}
+.sn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;color:#fff}
+.s1 .sn{background:#1565C0}.s2 .sn{background:#B63185}.s3 .sn{background:#1A7A4A}
+.s4 .sn{background:#D4860A}.s5 .sn{background:#12126F}.s6 .sn{background:#78C8FF}
+.sc{flex:1}.st{font-size:14px;font-weight:700;color:#1C1830;margin-bottom:4px}
+.sd{font-size:12.5px;color:#666;line-height:1.75}.sd strong{color:#1565C0;font-weight:600}
+.si{font-size:1.7rem;flex-shrink:0;align-self:center}
+.callout{border-left:4px solid #1565C0;background:rgba(21,101,192,.05);border-radius:0 10px 10px 0;padding:13px 15px;font-size:13px;color:#444;line-height:1.75}
+.callout strong{color:#1565C0;font-weight:700}
+.callout.pink{border-color:#B63185;background:rgba(182,49,133,.05)}
+.callout.pink strong{color:#B63185}
+.callout.red{border-color:#C0392B;background:rgba(192,57,43,.05)}
+.callout.red strong{color:#C0392B}
+.qbox{background:linear-gradient(135deg,#1565C0,#0D47A1);border-radius:16px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+.qi{font-size:2rem;flex-shrink:0}
+.ql{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(120,200,255,.9);margin-bottom:5px}
+.qt{font-size:15px;font-weight:800;color:#fff;margin-bottom:5px;line-height:1.3}
+.qd{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.7}
+.qd strong{color:#fff;font-weight:700}
+.chk-box{background:rgba(21,101,192,.05);border:1.5px solid rgba(21,101,192,.15);border-radius:14px;padding:18px 20px}
+.chk-title{font-size:14px;font-weight:700;color:#1565C0;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.chk-items{display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid rgba(21,101,192,.1);border-radius:9px;padding:10px 12px;cursor:pointer;transition:border-color .2s}
+.ci:hover{border-color:#B63185}
+.ci input{width:17px;height:17px;accent-color:#B63185;flex-shrink:0;margin-top:1px}
+.ci label{font-size:12.5px;color:#444;line-height:1.55;cursor:pointer}
+.firma-section{background:#12126F;padding:32px 56px 38px}
+.fl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(182,49,133,.9);margin-bottom:7px}
+.ft{font-size:19px;font-weight:800;color:#fff;margin-bottom:5px}
+.fs{font-size:12.5px;color:rgba(255,255,255,.65);margin-bottom:22px;line-height:1.6}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+.fg input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:13.5px;outline:none;transition:border-color .25s}
+.fg input::placeholder{color:rgba(255,255,255,.35)}
+.fg input:focus{border-color:#B63185}
+.fg input[readonly]{opacity:.6;cursor:default}
+.fer{margin-bottom:14px}
+.fer label{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px}
+.fer input{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:13.5px;outline:none;transition:border-color .25s}
+.fer input::placeholder{color:rgba(255,255,255,.35)}
+.fer input:focus{border-color:#B63185}
+.cfr{display:flex;align-items:flex-start;gap:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:11px;padding:13px 15px;margin-bottom:16px;cursor:pointer}
+.cfr input{width:19px;height:19px;accent-color:#B63185;flex-shrink:0;margin-top:2px;cursor:pointer}
+.cfr label{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.6;cursor:pointer}
+.bcf{width:100%;padding:13px;border-radius:11px;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;background:#B63185;color:#fff;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:9px}
+.bcf:hover:not(:disabled){background:#9A2470;transform:translateY(-2px)}
+.bcf:disabled{opacity:.5;cursor:not-allowed}
+.bwa{width:100%;padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;background:transparent;color:rgba(255,255,255,.75);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px}
+.bwa:hover{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.4);color:#fff}
+.fok{display:none;text-align:center;padding:8px 0}
+.sok{width:60px;height:60px;border-radius:50%;background:rgba(26,122,74,.2);border:2px solid rgba(26,122,74,.4);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.fok h4{font-size:17px;font-weight:800;color:#fff;margin-bottom:5px}
+.fok p{font-size:12.5px;color:rgba(255,255,255,.7);margin-bottom:16px;line-height:1.6}
+.cc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:13px 15px;text-align:left}
+.cr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px}
+.cr:last-child{border-bottom:none}
+.cl2{color:rgba(255,255,255,.55)}.cv{color:#fff;font-weight:600}
+.footer{background:#0A2D5F;padding:20px 56px;display:flex;align-items:center;justify-content:space-between}
+.fc{font-size:12.5px;font-weight:700;color:#fff}
+.fsub{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:2px}
+.fr{font-size:11.5px;font-style:italic;color:rgba(255,255,255,.55);text-align:right;max-width:340px;line-height:1.5}
+.fr span{color:#78C8FF;font-weight:600;font-style:normal}
+@media(max-width:640px){.header,.gold,.body,.firma-section,.footer{padding-left:24px;padding-right:24px}.htit{font-size:24px}.ff{grid-template-columns:1fr}.footer{flex-direction:column;gap:10px;text-align:center}.fr{text-align:center}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="header">
+  <div class="hi">
+    <svg width="74" height="74" viewBox="0 0 74 74" fill="none"><circle cx="37" cy="37" r="34" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/><path d="M37 6C59 6,66 20,66 37" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M37 13C56 13,61 26,61 37" stroke="rgba(120,200,255,.55)" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="37" y="34" text-anchor="middle" fill="#78C8FF" font-family="Poppins,sans-serif" font-weight="800" font-size="12">Amigas</text><text x="37" y="46" text-anchor="middle" fill="white" font-family="Poppins,sans-serif" font-weight="700" font-size="9.5">Cleaning</text><text x="37" y="55" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Poppins,sans-serif" font-size="6">SERVICES LLC</text></svg>
+    <div class="ht">
+      <p class="ey">Protocolo de Área · Cuaderno de Áreas</p>
+      <h1 class="htit">Lavandería —<br><span>El Espacio, No la Ropa</span></h1>
+      <p class="hsub">Área de Lavado · Exterior de Equipos · 6 fases</p>
+      <div class="badges"><div class="badge"><span class="bdot" style="background:#78C8FF"></span>Solo el espacio</div><div class="badge"><span class="bdot" style="background:#B63185"></span>No manipular ropa</div></div>
+    </div>
+  </div>
+</div>
+<div class="gold"><span style="font-size:1.5rem;flex-shrink:0">⚡</span><p><strong>Amigas limpia el área de lavandería como espacio — no manipulamos ni operamos la lavadora ni la secadora del cliente.</strong> Nuestro trabajo es limpiar las superficies, el exterior de los equipos, el piso y el área en general. La ropa del cliente no se toca a menos que se haya contratado ese servicio específicamente.</p></div>
+<div class="body">
+
+<div class="lav-rule">
+  <span class="ico">⚠️</span>
+  <p class="lav-rule-txt"><strong>Regla absoluta de lavandería:</strong> No abras la lavadora ni la secadora. No toques la ropa del cliente. No operes los equipos. Si encuentras ropa dentro de la lavadora (mojada o seca), déjala como está y limpia el exterior solamente. Si el servicio incluye lavado de ropa, eso fue acordado por separado y hay instrucciones específicas del cliente.</p>
+</div>
+
+<div>
+  <p class="sec-lbl">El protocolo paso a paso</p>
+  <div class="steps">
+    <div class="step s1"><div class="sn">1</div><div class="sc"><p class="st">Exterior de lavadora y secadora</p><p class="sd">Con trapo azul húmedo con multiuso: <strong>limpia la parte superior, los lados y el frente de ambas máquinas.</strong> El panel de control: trapo apenas húmedo — no mojes los botones. La parte de arriba de la lavadora acumula polvo y pelusa — presta atención especial. <strong>Seca siempre con trapo seco</strong> — las máquinas no deben quedar con humedad que pueda oxidar.</p></div><span class="si">🫧</span></div>
+    <div class="step s2"><div class="sn">2</div><div class="sc"><p class="st">Trampa de pelusa / lint trap exterior</p><p class="sd">La ranura exterior de la trampa de pelusa de la secadora: <strong>sacude con el Swiffer el área alrededor del filtro.</strong> NO retires el filtro a menos que el cliente lo haya pedido. Si hay pelusa acumulada visible alrededor del borde exterior, límpiala con trapo seco. La pelusa en exceso cerca de la secadora es un riesgo de incendio — si ves mucha acumulación, <strong>mencíonaselo al cliente.</strong></p></div><span class="si">🌬️</span></div>
+    <div class="step s3"><div class="sn">3</div><div class="sc"><p class="st">Laundry sink / lavadero (si lo hay)</p><p class="sd">Si el área tiene un laundry sink: <strong>límpialo como el sink de cocina</strong> — con trapo azul y multiuso en el interior, grifería con Comet si tiene sarro, seca la grifería con trapo seco para que brille. Si hay productos del cliente (detergentes, suavizantes) al lado del sink: <strong>muévelos para limpiar debajo y regrébalos exactamente donde estaban.</strong></p></div><span class="si">🚰</span></div>
+    <div class="step s4"><div class="sn">4</div><div class="sc"><p class="st">Repisas, superficies y cabinetería</p><p class="sd">Las repisas de lavandería suelen tener productos de limpieza y detergentes del cliente. Con trapo azul húmedo: <strong>limpia la superficie debajo de los productos, el polvo de los estantes</strong> y el exterior de los cajones si los hay. <strong>Los productos del cliente regresan exactamente donde estaban</strong> — en el mismo orden, la misma posición. No reorganices.</p></div><span class="si">🗄️</span></div>
+    <div class="step s5"><div class="sn">5</div><div class="sc"><p class="st">Pared trasera detrás de las máquinas — lo que nadie limpia</p><p class="sd">Con Swiffer extendido o trapo en palo largo: <strong>llega a la pared y el piso detrás de las máquinas</strong> tanto como sea posible sin mover los equipos. Aquí se acumula pelusa, polvo y residuos que nunca se ven. Si las máquinas son movibles y el cliente lo ha pedido, se pueden mover — pero siempre regresarlas exactamente a su posición.</p></div><span class="si">🧹</span></div>
+    <div class="step s6"><div class="sn">6</div><div class="sc"><p class="st">Piso del área de lavandería</p><p class="sd">Primero barre o aspira la pelusa y residuos del piso — la pelusa de lavandería atasca el mop. Luego <strong>trapea con trapo amarillo + multiuso diluido.</strong> Si hay detergente derramado en el piso (zona resbalosa): aplica agua caliente y frota antes de trapear normalmente. <strong>El piso debe quedar seco</strong> — la humedad en lavandería puede generar moho.</p></div><span class="si">🧺</span></div>
+  </div>
+</div>
+
+<div class="callout red">
+  <strong>Si la secadora está caliente (recién terminó un ciclo):</strong> No la limpies de inmediato. Espera que se enfríe antes de usar trapos húmedos sobre el exterior. Una superficie caliente con trapo húmedo puede dañar el acabado y el contacto de humedad con calor puede ser peligroso.
+</div>
+
+<div class="callout pink">
+  <strong>Pelusa excesiva alrededor de la secadora:</strong> Si ves acumulación importante de pelusa en las ranuras, paredes o piso alrededor de la secadora, menciónaselo al cliente: "Noté pelusa acumulada cerca de la secadora — puede ser buena idea revisar el filtro interior." Es un gesto de cuidado que el cliente valora.
+</div>
+
+<div class="callout">
+  <strong>Detergentes y productos del cliente:</strong> Algunos productos están a punto de terminarse, otros están mal tapados. No es tu responsabilidad arreglarlos — pero si ves un derrame activo, límpialo y mencíonaselo. No botes ningún producto aunque parezca vacío.
+</div>
+
+<div class="qbox">
+  <span class="qi">👕</span>
+  <div>
+    <p class="ql">La prueba de la lavandería</p>
+    <p class="qt">La lavandería limpia se ve y se huele</p>
+    <p class="qd">Cuando termines: <strong>¿el exterior de las máquinas brilla?</strong> ¿El piso está seco y libre de pelusa? ¿Los productos del cliente están en su lugar? ¿La grifería del laundry sink brilla? Una lavandería bien limpia <strong>huele a limpio, no a pelusa ni a humedad</strong> — si huele a algo, investiga de dónde viene.</p>
+  </div>
+</div>
+
+<div class="chk-box">
+  <p class="chk-title">🔍 Checklist de salida — Lavandería</p>
+  <div class="chk-items">
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>No abrí la lavadora ni la secadora — no toqué ropa del cliente</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Exterior de lavadora y secadora: limpio, seco, panel de control sin humedad</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Área alrededor del lint trap: libre de pelusa visible</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Laundry sink: limpio, grifería seca y brillante</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Repisas y superficies: limpias, productos en su lugar original</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Piso: barrido (pelusa), trapeado y seco</label></div>
+    <div class="ci" onclick="this.querySelector('input').click()"><input type="checkbox"><label>Sin olor a humedad ni a pelusa quemada</label></div>
+  </div>
+</div>
+
+</div>
+<div class="firma-section">
+  <div id="firma-form">
+    <p class="fl">Confirmación de lectura</p>
+    <h3 class="ft">Leí y entendí este protocolo</h3>
+    <p class="fs">Al confirmar, aceptas que leíste el protocolo de lavandería de Amigas Cleaning Services LLC.</p>
+    <div class="ff">
+      <div class="fg"><label>Nombre</label><input type="text" id="fn" placeholder="Tu nombre"></div>
+      <div class="fg"><label>Apellido</label><input type="text" id="fa" placeholder="Tu apellido"></div>
+      <div class="fg"><label>Fecha</label><input type="text" id="fd" readonly></div>
+      <div class="fg"><label>Hora</label><input type="text" id="fh" readonly></div>
+    </div>
+    <div class="fer"><label>Correo electrónico</label><input type="email" id="fe" placeholder="tucorreo@email.com"></div>
+    <div class="cfr" onclick="document.getElementById('fc').click()"><input type="checkbox" id="fc" onclick="event.stopPropagation()"><label for="fc">Leí completo el Protocolo de Lavandería de Amigas Cleaning Services LLC, incluyendo la regla de no manipular ropa, el cuidado de equipos y el procedimiento de limpieza del espacio.</label></div>
+    <button class="bcf" id="btnf" onclick="firmar()">✅ Confirmar que lo leí</button>
+    <button class="bwa" onclick="enviarWA()">💬 Enviar por WhatsApp</button>
+  </div>
+  <div class="fok" id="fok"><div class="sok">✅</div><h4>¡Confirmación registrada!</h4><p>Limpiamos el espacio — el cliente maneja su ropa.</p><div class="cc" id="ccd"></div></div>
+</div>
+<div class="footer">
+  <div><p class="fc">Amigas Cleaning Services LLC</p><p class="fsub">Protocolo de Área · Lavandería</p></div>
+  <p class="fr">"Limpiamos el espacio — con el mismo cuidado de siempre." <span>— Amigas</span></p>
+</div>
+</div>
+<script>
+const SU='https://script.google.com/macros/s/AKfycbwxxsi-4ISgF8-azFKRiLwwtx1GMVr5_3aQiQBk6Q5cWJ_JjkzfdVKrWqxILKDzk0bqgw/exec';
+const WA='';const AE='procesoslumadigital@gmail.com';
+(function(){const n=new Date();document.getElementById('fd').value=n.toLocaleDateString('es-US',{year:'numeric',month:'long',day:'numeric'});document.getElementById('fh').value=n.toLocaleTimeString('es-US',{hour:'2-digit',minute:'2-digit'});})();
+async function firmar(){const n=document.getElementById('fn').value.trim(),a=document.getElementById('fa').value.trim(),e=document.getElementById('fe').value.trim(),c=document.getElementById('fc').checked,d=document.getElementById('fd').value,h=document.getElementById('fh').value;if(!n){alert('Ingresa tu nombre.');return}if(!a){alert('Ingresa tu apellido.');return}if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){alert('Ingresa un correo válido.');return}if(!c){alert('Marca la casilla.');return}const b=document.getElementById('btnf');b.disabled=true;b.textContent='⏳ Enviando...';try{await fetch(SU,{method:'POST',mode:'no-cors',body:JSON.stringify({nombre:n,apellido:a,email:e,fecha:d,hora:h,acepto:true,documento:'Protocolo de Lavandería',amigasEmail:AE})})}catch(x){}mostrar(n,a,e,d,h);}
+function enviarWA(){const n=document.getElementById('fn').value.trim(),a=document.getElementById('fa').value.trim(),e=document.getElementById('fe').value.trim(),c=document.getElementById('fc').checked,d=document.getElementById('fd').value,h=document.getElementById('fh').value;if(!n||!a){alert('Completa nombre y apellido.');return}if(!c){alert('Marca la casilla.');return}if(!WA){alert('WhatsApp no configurado.');return}window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`✅ LECTURA CONFIRMADA\n\nDocumento: Protocolo de Lavandería\nNombre: ${n} ${a}\nCorreo: ${e}\nFecha: ${d} · ${h}`)},'_blank');mostrar(n,a,e,d,h);}
+function mostrar(n,a,e,d,h){document.getElementById('firma-form').style.display='none';const s=document.getElementById('fok');s.style.display='block';document.getElementById('ccd').innerHTML=`<div class="cr"><span class="cl2">Nombre</span><span class="cv">${n} ${a}</span></div><div class="cr"><span class="cl2">Correo</span><span class="cv">${e}</span></div><div class="cr"><span class="cl2">Fecha</span><span class="cv">${d}</span></div><div class="cr"><span class="cl2">Hora</span><span class="cv">${h}</span></div><div class="cr"><span class="cl2">Estado</span><span class="cv" style="color:#5DCAA5">✓ Confirmado</span></div>`;}
+</script>
+</body>
+</html>
